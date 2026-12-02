@@ -23,6 +23,7 @@ public class GroupOfCards {
 
     public GroupOfCards(int size) {
         this.size = size;
+        cards = new ArrayList<Card>();
     }
 
     /**
@@ -52,11 +53,21 @@ public class GroupOfCards {
         this.size = size;
     }
     //
-    public void standardDeck(){
+    public static GroupOfCards standardDeck(){
+        GroupOfCards deck = new GroupOfCards(52);
         for(PlayingCard.Rank r: PlayingCard.Rank.values()){
             for(PlayingCard.Suit s: PlayingCard.Suit.values()){
-                cards.add(new PlayingCard(s, r));
+                deck.cards.add(new PlayingCard(s, r));
             }
         }
+        return deck;
+    }
+    public ArrayList<Card> drawHand(int num){
+        ArrayList<Card> d = new ArrayList<Card>();
+        for(int i = 0; num > i; i++){
+            d.add(cards.get(i));
+            cards.remove(i);
+        }
+        return d;
     }
 }//end class
