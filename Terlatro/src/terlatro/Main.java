@@ -47,6 +47,7 @@ public class Main {
         System.out.println("\n--- Deck Test ---");
         GroupOfCards deck = new GroupOfCards(52);
         deck.standardDeck();*/
+        
         Game G1 = new Game("talatro");
         GroupOfCards Jokers = new GroupOfCards(6);
         GroupOfCards CardDeck = GroupOfCards.standardDeck();
@@ -75,10 +76,11 @@ public class Main {
                 System.out.print(h.getName() + ", ");
             }
             System.out.println("\n------------------");
-            System.out.println("select your cards by entering their position seprated by ONLY a coma(ex 1, 2, 5)");
+            System.out.println("select your cards by entering their position seprated by a coma");
             //TODO: prevent the user from entering more then five or invalid numbers or non numbmbers 
-            String selection[] = scan.next().split(",");
-            
+            String selection[] = scan.nextLine().split("\\s*,\\s*");
+            for(String s: selection)
+                System.out.println(s);
             //converts the user input arry to an GroupOfCards representing their input
             GroupOfCards select = new GroupOfCards(selection.length);
             System.out.println("\nyou selected:");
@@ -91,19 +93,22 @@ public class Main {
             System.out.println("\n this combo is " );
             //call combo.chips
             System.out.println("Chips: ");
-            //call combo.muti
-            System.out.println("Multi: ");
-            //TODO: shoud add an option to cansule selection 
-            System.out.println("what do you want to do(1=play, 2=discard)");
+            //call combo.muti 
+            System.out.println("Multi: "); 
+            System.out.println("what do you want to do(1=play, 2=discard, 3=cancel)");
             //TODO: prevent the user from inputing a to big number or a non number
             int sel = scan.nextInt();
+            scan.nextLine();
             if(sel == 1)
             //call hand.getScore
                 System.out.println("selection scores: ");
             else if(sel == 2)
                 System.out.println("selection is discarded");
+            else if(sel == 3)
+                continue;
             //repopulate hand 
             Hand.getCards().addAll(CardDeck.drawHand(8 - Hand.getCards().size()));
+            Clear.screen();
         }
     }
 }
