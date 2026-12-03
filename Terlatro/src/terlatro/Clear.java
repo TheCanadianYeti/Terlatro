@@ -6,18 +6,35 @@ public class Clear {
     }
 
     public static void screen() {
-        try {
-            String os = System.getProperty("os.name");
-            if (os.contains("Windows")) {
-                new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
-            } else {
-                new ProcessBuilder("clear").inheritIO().start().waitFor();
-            }
-        } catch (IOException | InterruptedException e) {
-            System.out.print("\033[H\033[2J");
+        if (System.console() == null) {
+            System.out.print("\n".repeat(50));
             System.out.flush();
-            Thread.currentThread().interrupt();
+            return;
         }
+
+        try {
+            String os = System.getProperty("os.name", "").toLowerCase();
+            int exitCode = (os.contains("win")
+                    ? new ProcessBuilder("cmd", "/c", "cls")
+                    : new ProcessBuilder("clear"))
+                    .inheritIO()
+                    .start()
+                    .waitFor();
+
+            if (exitCode != 0) {
+                ansiClear();
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            ansiClear();
+        } catch (IOException e) {
+            ansiClear();
+        }
+    }
+
+    private static void ansiClear() {
+        System.out.print("\033[H\033[2J\033[3J");
+        System.out.flush();
     }
 }
 
