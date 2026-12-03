@@ -3,7 +3,7 @@
  * Students can modify and extend to implement their game.
  * Add your name as an author and the date!
  */
-package ca.sheridancollege.project;
+package terlatro;
 
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -67,7 +67,7 @@ public class Game {
         System.out.println("Jokers: "); //!!NOT FULLY IMPLEMENTED!!
         System.out.println("Hand: "); //!!NOT FULLY IMPLEMENTED!!
         System.out.println("-----------------------------");
-        inp.nextLine("Type what cards you want to select from your hand."); //Needs a variable assigned to.
+        //inp.nextLine("Type what cards you want to select from your hand."); //Needs a variable assigned to.
         
     }
     

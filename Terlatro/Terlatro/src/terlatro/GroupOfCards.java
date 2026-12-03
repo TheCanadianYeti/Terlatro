@@ -3,7 +3,7 @@
  * Students can modify and extend to implement their game.
  * Add your name as an author and the date!
  */
-package ca.sheridancollege.project;
+package terlatro;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -21,8 +21,9 @@ public class GroupOfCards {
     private ArrayList<Card> cards;
     private int size;//the size of the grouping
 
-    public GroupOfCards(int size) {
+    public GroupOfCards(int size, ArrayList<Card> cards) {
         this.size = size;
+        this.cards = cards;
     }
 
     /**
@@ -52,11 +53,15 @@ public class GroupOfCards {
         this.size = size;
     }
     //
-    public void standerdDeck(){
+    public void standardDeck(){
         for(PlayingCard.Rank r: PlayingCard.Rank.values()){
             for(PlayingCard.Suit s: PlayingCard.Suit.values()){
                 cards.add(new PlayingCard(s, r));
             }
         }
+    }
+    @Override
+    public String toString(){
+        return "deck size: " + cards.size();
     }
 }//end class

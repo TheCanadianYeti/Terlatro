@@ -1,4 +1,4 @@
-package ca.sheridancollege.project;
+package terlatro;
 
 import java.util.Objects;
 

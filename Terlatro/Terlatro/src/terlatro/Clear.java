@@ -1,4 +1,4 @@
-package ca.sheridancollege.project;
+package terlatro;
 import java.io.IOException;
 public class Clear {
 
@@ -20,3 +20,9 @@ public class Clear {
         }
     }
 }
+
+/*
+
+Implement with Clear.screen();
+
+*/
