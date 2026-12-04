@@ -21,6 +21,8 @@ public class Game {
     private ArrayList<Player> players;// the players of the game
     private int score; //Does NOT require a setter. score is automatically incremented.
     private double mult;
+    //TODO:Make geters and seters for this 
+    private double chips;
     
     private Scanner inp = new Scanner(System.in);
 
@@ -34,6 +36,13 @@ public class Game {
     }
     public double getMult(){
         return mult;
+    }
+    
+    public void setScore(int score) {
+        this.score = score;
+    }
+    public void setMult(double mult) {
+        this.mult = mult;
     }
 
     /**

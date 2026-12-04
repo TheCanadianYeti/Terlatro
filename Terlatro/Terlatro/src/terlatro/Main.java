@@ -51,7 +51,7 @@ public class Main {
 
         // GroupOfCards test (demonstrates null cards list)
         System.out.println("\n--- Deck Test ---");
-        GroupOfCards deck = new GroupOfCards(52, cards);
+        GroupOfCards deck = new GroupOfCards(52);
         deck.standardDeck();
         System.out.println(deck);
         inp.nextLine();
