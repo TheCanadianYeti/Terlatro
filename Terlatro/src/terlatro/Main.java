@@ -4,6 +4,7 @@
  */
 package terlatro;
 import java.util.Scanner;
+import java.util.concurrent.TimeUnit;
 /**
  *
  * @author Marcus
@@ -92,8 +93,21 @@ public class Main {
             //call combo.muti 
             System.out.println("Multi: "); 
             System.out.println("what do you want to do(1=play, 2=discard, 3=cancel)");
-            //TODO: prevent the user from inputing a to big number or a non number
-            int sel = scan.nextInt();
+            int sel = -1;
+            boolean con = true;
+            while (con) {
+                try {
+                    sel = scan.nextInt();
+                    if(sel > 3)
+                        System.out.println("invalid input, enter a number less then 4");
+                    else
+                        con = false;
+                } catch (Exception e) {
+                    System.out.println("invalid input, enter a number");
+                } 
+            }
+
+
             scan.nextLine();
             if(sel == 1){
                 //call hand.getScore
@@ -109,8 +123,15 @@ public class Main {
                 Hand.getCards().addAll(select.getCards());
                 continue;
             }
-            //repopulate hand 
+            //waits some time to let the user see their score 
+            //maby add to the play if to stop before the add anmation 
+            try {
+                TimeUnit.SECONDS.sleep(3); 
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
             select.getCards().clear();
+            //repopulate hand 
             Hand.getCards().addAll(CardDeck.drawHand(8 - Hand.getCards().size()));
             Clear.screen();
         }
