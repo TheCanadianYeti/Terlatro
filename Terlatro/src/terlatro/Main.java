@@ -41,6 +41,7 @@ public class Main {
         System.out.println(O3.toString());
         System.out.println("Select a Joker that you have the money for(1-3) or 4 to exit");
         int sel = scan.nextInt();
+        scan.nextLine();
         if(sel == 1){
             if(G1.getMoney() == O1.getCost()){
                 System.out.println("you got " + O1.getName());
@@ -71,7 +72,6 @@ public class Main {
         else if(sel == 4 ){
             return;
         }
-        scan.nextLine();
     }
 
     public static void gameScreen(Blind blind){
@@ -173,19 +173,13 @@ public class Main {
                 hands--;
                 wait(3);
                 
-                System.out.println("test");
-                for(int i = score; score > 1; i--){
-                    if(!(i <= score)){
-                        score -=i;
-                        G1.setScore(G1.getScore() + i);
-                        System.out.println("Total: " + G1.getScore());
-                        System.out.println("Score: " + score);
-                    }
-                    else{
-                        G1.setScore(G1.getScore() + score);
-                        score = 0;
-                    }
-                    wait(1);
+                while (score > 0) {
+                    score--;
+                    G1.setScore(G1.getScore() + 1);
+                    System.out.println("Total: " + G1.getScore());
+                    System.out.println("Score: " + score);
+                    wait(0.8);
+                    Clear.screen();
                 }
             }
             else if(sel == 2){
@@ -194,13 +188,14 @@ public class Main {
             }
             else if(sel == 3){
                 Hand.getCards().addAll(select.getCards());
+                Clear.screen();
                 continue;
             }
             select.getCards().clear();
+            Clear.screen();
             //repopulate hand 
             Hand.getCards().addAll(CardDeck.drawHand(8 - Hand.getCards().size()));
             Hand.getCards().sort(Comparator.comparing(PlayingCard::getRank));
-            Clear.screen();
         }
         if(G1.getScore() > blind.getTargetScore()){
             System.out.println("you win");
@@ -208,13 +203,22 @@ public class Main {
         }
         else{
             System.out.println("you lose");
-            wait(3);
+            wait(2);
             System.exit(0);
         }
     }
     public static void wait(int sec){
         try {
             TimeUnit.SECONDS.sleep(sec); 
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+    public static void wait(double sec){
+        try {
+
+            long milsec = (long) (sec * 100);
+            Thread.sleep(milsec);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
