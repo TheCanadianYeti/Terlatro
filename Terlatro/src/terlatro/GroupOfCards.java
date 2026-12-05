@@ -22,7 +22,8 @@ public class GroupOfCards {
     private ArrayList<Card> cards;
     private int size;//the size of the grouping
     
-
+    //i think you coud do this with generics so that we could type cast the 
+    //arraylist to one of cards children  children but i dont know how 
     public GroupOfCards(int size) {
         this.size = size;
         cards = new ArrayList<Card>();
@@ -72,73 +73,108 @@ public class GroupOfCards {
         }
         return d;
     }
-    //INTENDEDFUNCTIONALITY PLEASE READ::
-    //does a boolean check on the array played hand to check if conditions of
-    //card combos have been met 
-    //TODO:change set score to set chips 
-    //TODO: Make method return string for the name of the combo
-    public int getCombo(ArrayList<PlayingCard> playedHand){
+      public String calcCombo(ArrayList<PlayingCard> playedHand){
         playedHand.sort(Comparator.comparing(PlayingCard::getRank));
-//        String cardType = Card.SUIT;
-//        String cardRank = Card.Rank;
+
+        boolean pair= false;
+        boolean twoPair = false;
+        boolean threeKind = false;
+        boolean straight = false;
+        boolean flush = false;
+        boolean fullHouse = false;
+        for(int n = 1;n >= playedHand.size(); n++){
+            if(playedHand.get(n).getRank() == playedHand.get(n-1).getRank())
+                pair = true;
+        }
+        for(int n = 1;n >= playedHand.size(); n++){
+            if(playedHand.get(1).getRank() == playedHand.get(2).getRank() 
+                && playedHand.get(3).getRank() == playedHand.get(4).getRank())
+                twoPair = true;
+        }
+        for(int n = 1;n >= playedHand.size(); n++){
+        if(playedHand.get(1).getRank() == playedHand.get(2).getRank() &&
+                playedHand.get(2).getRank() == playedHand.get(3).getRank()){
+            threeKind = true;
+            }
+        }
+        for(int n = 1;n >= playedHand.size(); n++){
+        if(playedHand.get(1).getRank() == playedHand.get(2).getRank() 
+                    && playedHand.get(2).getRank()== playedHand.get(3).getRank() 
+                    && playedHand.get(4).getRank() == playedHand.get(5).getRank()){
+            fullHouse = true;
+            }
+        }
         
         //Pair
-        if( playedHand.get(1).getRank()== playedHand.get(2).getRank()){
+        if(pair){
         game.setMult(game.getMult() + 2);
-        game.setScore(game.getScore() + 10);
+        game.setChips(game.getChips() + 10);
         
-        return game.getScore();
+        return "Pair";
         }
-        //Two pair
-        else if(playedHand.get(1).getRank() == playedHand.get(2).getRank() 
-                && playedHand.get(3).getRank() == playedHand.get(4).getRank()){
-        game.setMult(game.getMult() + 2);
-        game.setScore(game.getScore() + 20);
         
-        return game.getScore();
+        //Two pair
+        else if(twoPair){
+        game.setMult(game.getMult() + 2);
+        game.setChips(game.getChips() + 20);
+        
+        return "Two-Pair";
+        
         }
         //Three of a kind
-        else if(playedHand.get(1).getRank() == playedHand.get(2).getRank() && playedHand.get(2).getRank() == playedHand.get(3).getRank()){
+        else if(threeKind){
+        System.out.println("Three of a Kind");
         game.setMult(game.getMult() + 3);
-        game.setScore(game.getScore() + 30);
+        game.setChips(game.getChips() + 30);
         
-        return game.getScore();
-    
+        return "Three of a Kind";
         }
-        //Straight
-        //TODO:Fix this 
-//        else if(Card c1.RANK < Card c2.RANK < Card c3.RANK < Card c4.RANK < Card c5.RANK){
-//        game.setMult(game.getMult() + 4);
-//        game.setScore(game.getScore() + 30);   
         
-//        return game.getScore();
-//        }
-        //Flush
-        else if(playedHand.get(1).getSuit() == playedHand.get(2).getSuit() 
-                && playedHand.get(2).getSuit() == playedHand.get(3).getSuit() 
-                && playedHand.get(3).getSuit() == playedHand.get(4).getSuit() 
-                && playedHand.get(4).getSuit() == playedHand.get(5).getSuit()){
-        game.setMult(game.getMult() + 4);
-        game.setScore(game.getScore() + 35);   
-        return game.getScore();
-        }
-        //Full house
-        else if(playedHand.get(1).getRank() == playedHand.get(2).getRank() 
-                && playedHand.get(2).getRank()== playedHand.get(3).getRank() 
-                && playedHand.get(4).getRank() == playedHand.get(5).getRank()){
-        game.setMult(game.getMult() + 4);
-        game.setScore(game.getScore() + 40);   
-        return game.getScore();
+        if(playedHand.size()==5){
+        
+            //Straight
+            if(playedHand.get(1).getRank().getDefaultChips() == playedHand.get(2).getRank().getDefaultChips() + 1 &&
+                    playedHand.get(2).getRank().getDefaultChips() == playedHand.get(3).getRank().getDefaultChips() + 1 &&
+                    playedHand.get(4).getRank().getDefaultChips() < playedHand.get(5).getRank().getDefaultChips() + 1){
+            game.setMult(game.getMult() + 4);
+            game.setChips(game.getChips() + 30);   
+
+            return "Straight";
+            }
+            //Flush
+            else if(playedHand.get(1).getSuit() == playedHand.get(2).getSuit() 
+                    && playedHand.get(2).getSuit() == playedHand.get(3).getSuit() 
+                    && playedHand.get(3).getSuit() == playedHand.get(4).getSuit() 
+                    && playedHand.get(4).getSuit() == playedHand.get(5).getSuit()){
+            game.setMult(game.getMult() + 4);
+            game.setChips(game.getChips() + 35);   
+            return "Flush";
+            }
+            //Full house
+            else if(fullHouse){
+            game.setMult(game.getMult() + 4);
+            game.setChips(game.getChips() + 40);   
+            return "Full House";
+            }
         }
             
         else{
         game.setMult(game.getMult() + 1);
-        game.setScore(game.getScore() + 40);
+        game.setChips(game.getChips() + 40);
                 
-        return game.getScore();
+        return "High Card";
                 }
-    }
-    //TODO:Make get score method that takes the chips mulit and factors in 
+        return "";
+    }//calcHand
+
+    public double calcHand(ArrayList<PlayingCard> playedHand){
+        //Adding all values in hand to calculate default sum of default chips
+        int sum = 0;
+        for(PlayingCard c : playedHand){
+        sum +=  c.getRank().getDefaultChips();
+        }
+        return (sum + game.getChips()) * game.getMult();
+        }//calcHand
     //the card values and the jokers 
         public double calcJoker(ArrayList<PlayingCard> playedHand){
         JokerCard card = new JokerCard();
