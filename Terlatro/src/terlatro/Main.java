@@ -20,45 +20,20 @@ public class Main {
             return;
         }
         
-        Card card = new PlayingCard(PlayingCard.Suit.SPADES, PlayingCard.Rank.ACE);
-        Card joker = new JokerCard(JokerCard.JokerType.JOKER);
-
-        /*System.out.println(card);
-        System.out.println(joker);
-
-        // Blind and Boss Blind tests
-        System.out.println("\n--- Blind Tests ---");
-        Blind smallBlind = Blind.createSmallBlind(1);
-        BossBlind bossBlind = new BossBlind(BossBlind.BossType.THE_CLUB, 1);
-        PlayingCard clubCard = new PlayingCard(PlayingCard.Suit.CLUBS, PlayingCard.Rank.KING);
-
-        System.out.println(smallBlind);
-        System.out.println(bossBlind);
-
-        if (card instanceof PlayingCard) {
-            System.out.println("Is " + card.getName() + " debuffed by " + bossBlind.getName() + "? "
-                    + bossBlind.isCardDebuffed((PlayingCard) card));
-        }
-        System.out.println("Is " + clubCard.getName() + " debuffed by " + bossBlind.getName() + "? "
-                + bossBlind.isCardDebuffed(clubCard));
-        System.out.println("Small Blind beaten with 350 chips? " + smallBlind.isBeaten(350));
-
-        // GroupOfCards test (demonstrates null cards list)
-        System.out.println("\n--- Deck Test ---");
-        GroupOfCards deck = new GroupOfCards(52);
-        deck.standardDeck();*/
-        
         Game G1 = new Game("talatro");
         GroupOfCards Jokers = new GroupOfCards(6);
         GroupOfCards CardDeck = GroupOfCards.standardDeck();
         CardDeck.shuffle();
         GroupOfCards Hand = new GroupOfCards(8);
-        Hand.getCards().addAll(CardDeck.drawHand(8));
         Blind smallBlind = Blind.createSmallBlind(1);
         Scanner scan = new Scanner(System.in);
         
-        while(G1.getScore() < smallBlind.getTargetScore()){
+        int hands = 4;
+        int discards = 4; 
+        Hand.getCards().addAll(CardDeck.drawHand(8));
+        while(G1.getScore() < smallBlind.getTargetScore() || hands <= 0){
             System.out.println("Score: " + G1.getScore());
+            System.out.println(smallBlind.getName() + " " + smallBlind.getTargetScore());
             System.out.println("");
             
             System.out.println("Jokers:");
@@ -76,10 +51,30 @@ public class Main {
                 System.out.print(h.getName() + ", ");
             }
             System.out.println("\n------------------");
-            System.out.println("select your cards by entering their position seprated by a coma");
-            //TODO: prevent the user from entering more then five or invalid numbers or non numbmbers
-            String selection[] = scan.nextLine().split("\\s*,\\s*");
-            //while()
+            //i dont love doing one of these but i cant think of a better way --Griffin 
+            String selection[];
+            while(true){
+                System.out.println("select five of your cards by entering their position seprated by a coma");
+                selection = scan.nextLine().split("\\s*,\\s*");
+                boolean numGreaterThan8 = false;
+                boolean nonNumInArray = false;
+                try {
+                    for(String s: selection){
+                    if(Integer.parseInt(s) > 8)
+                        numGreaterThan8 = true;
+                    }
+                } catch (Exception e) {
+                    nonNumInArray = true;
+                }
+                if(selection.length > 5)
+                    System.out.println("ivalid input, enter less then 5 cards");
+                else if(numGreaterThan8)
+                    System.out.println("ivalid input, hand only has 8 cards");
+                else if(nonNumInArray)
+                    System.out.println("ivalid input, all inputs must be intagers");
+                else
+                    break;
+            }
             for(String s: selection)
                 System.out.println(s);
             //converts the user input arry to an GroupOfCards representing their input
@@ -100,15 +95,22 @@ public class Main {
             //TODO: prevent the user from inputing a to big number or a non number
             int sel = scan.nextInt();
             scan.nextLine();
-            if(sel == 1)
-            //call hand.getScore
+            if(sel == 1){
+                //call hand.getScore
                 System.out.println("selection scores: ");
-            //TODO:loop throue adding the scored points to the total one by one
-            else if(sel == 2)
+                hands--;
+                //TODO:loop throue adding the scored points to the total one by one
+            }
+            else if(sel == 2){
                 System.out.println("selection is discarded");
-            else if(sel == 3)
+                discards--;
+            }
+            else if(sel == 3){
+                Hand.getCards().addAll(select.getCards());
                 continue;
+            }
             //repopulate hand 
+            select.getCards().clear();
             Hand.getCards().addAll(CardDeck.drawHand(8 - Hand.getCards().size()));
             Clear.screen();
         }

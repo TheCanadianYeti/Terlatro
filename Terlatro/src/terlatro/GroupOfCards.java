@@ -140,6 +140,56 @@ public class GroupOfCards {
     }
     //TODO:Make get score method that takes the chips mulit and factors in 
     //the card values and the jokers 
+        public double calcJoker(ArrayList<PlayingCard> playedHand){
+        JokerCard card = new JokerCard();
+        
+        //joker
+        if(card.getJokerType().equals(card.getJokerType().JOKER)){
+            game.setMult(game.getMult() + 4);
+        }
+        
+        //greedy joker
+        else if(card.getJokerType().equals(card.getJokerType().GREEDY_JOKER)){
+            for(PlayingCard c: playedHand){
+                if(c.getRank().equals(c.getSuit().DIAMONDS))
+                game.setMult(game.getMult() + 3);
+            }
+        }
+        
+        //Lusty Joker
+        else if(card.getJokerType().equals(card.getJokerType().LUSTY_JOKER)){
+            for(PlayingCard c: playedHand){
+                if(c.getRank().equals(c.getSuit().HEARTS))
+                game.setMult(game.getMult() + 3);
+            }
+        }
+        //Gluttonous Joker
+        else if(card.getJokerType().equals(card.getJokerType().GLUTTONOUS_JOKER)){
+            for(PlayingCard c: playedHand){
+                if(c.getRank().equals(c.getSuit().CLUBS))
+                 game.setMult(game.getMult() + 3);
+            }
+        }
+        //Half Joker
+        else if(playedHand.size() < 3){
+             game.setMult(game.getMult() + 20);
+        }
+        
+        //Lusty Joker
+        else if(card.getJokerType().equals(card.getJokerType().LUSTY_JOKER)){
+            for(PlayingCard c: playedHand){
+                if(c.getRank().equals(c.getSuit().HEARTS))
+                 game.setMult(game.getMult() + 3);
+            }
+        }
+        //The Duo. If the joker array is < 0 and it's none of the above, it's
+        //this one.
+        else{
+             game.setMult(game.getMult() * 0.2);
+        }
+        
+        return game.getMult();
+    }
     @Override
     public String toString(){
         return "deck size: " + cards.size();
