@@ -3,19 +3,17 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
 package terlatro;
-import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Scanner;
 import java.util.concurrent.TimeUnit;
-import java.util.stream.Collector;
-import java.util.stream.Collectors;
 /**
  *
  * @author Marcus
  */
 public class Main {
         static  Game G1 = new Game("talatro");
-        static  GroupOfCards Jokers = new GroupOfCards(5);
-        static GroupOfCards CardDeck = GroupOfCards.standardDeck();
+        static  GroupOfCards<JokerCard> Jokers = new GroupOfCards<JokerCard>(5);
+        static GroupOfCards<PlayingCard> CardDeck = GroupOfCards.standardDeck();
         static  Blind smallBlind = Blind.createSmallBlind(1);
         static Scanner scan = new Scanner(System.in);
         
@@ -28,8 +26,8 @@ public class Main {
         if (FullscreenLauncher.relaunchIfNeeded(args, Main.class)) {
             return;
         }
-        shop();
         gameScreen(smallBlind);
+        shop();
         
     }
     public static void shop(){
@@ -51,6 +49,8 @@ public class Main {
             else{
                 System.out.println("you dont have enough money for that ");
             }
+        }
+        else if(sel == 2){
             if(G1.getMoney() == O2.getCost()){
                 System.out.println("you got " + O2.getName());
                 Jokers.getCards().add(O2);
@@ -58,6 +58,8 @@ public class Main {
             else{
                 System.out.println("you dont have enough money for that ");
             }
+        }
+        else if(sel == 3){
             if(G1.getMoney() == O3.getCost()){
                 System.out.println("you got " + O3.getName());
                 Jokers.getCards().add(O3);
@@ -66,15 +68,20 @@ public class Main {
                 System.out.println("you dont have enough money for that ");
             }
         }
+        else if(sel == 4 ){
+            return;
+        }
+        scan.nextLine();
     }
 
     public static void gameScreen(Blind blind){
         int hands = 4;
         int discards = 4;  
         CardDeck.shuffle();
-        GroupOfCards Hand = new GroupOfCards(8);
+        GroupOfCards<PlayingCard> Hand = new GroupOfCards<PlayingCard>(8);
         
         Hand.getCards().addAll(CardDeck.drawHand(8));
+        Hand.getCards().sort(Comparator.comparing(PlayingCard::getRank));
         
         while(G1.getScore() < blind.getTargetScore() && hands > 0){
             System.out.println("Score: " + G1.getScore());
@@ -132,20 +139,16 @@ public class Main {
                     break;
             }
             //converts the user input arry to an GroupOfCards representing their input
-            GroupOfCards select = new GroupOfCards(selection.length);
+            GroupOfCards<PlayingCard> select = new GroupOfCards<PlayingCard>(selection.length);
             System.out.println("\nyou selected:");
             for(int i = 0; i < selection.length; i++){
                 select.getCards().add(Hand.getCards().get( Integer.parseInt(selection[i]) - 1));
                 System.out.println(select.getCards().get(i).getName() + ", ");
             }
             Hand.getCards().removeAll(select.getCards());
-            //call the combo method 
-            System.out.println("\n this combo is " + select.calcCombo(select.getCards().
-                stream().map(PlayingCard.class::cast).collect(Collectors.toCollection(ArrayList::new))));
-            //call combo.chips
-            System.out.println("Chips: ");
-            //call combo.muti 
-            System.out.println("Multi: "); 
+            System.out.println("\nthis combo is " + select.calcCombo(select.getCards(), G1));
+            System.out.println("Chips: " + G1.getChips());
+            System.out.println("Multi: " + G1.getMult()); 
             System.out.println("what do you want to do(1=play, 2=discard, 3=cancel)");
 
             int sel = -1;
@@ -165,10 +168,25 @@ public class Main {
 
             scan.nextLine();
             if(sel == 1){
-                //call hand.getScore
-                System.out.println("selection scores: ");
+                int score = select.calcHand(select.getCards(), G1);
+                System.out.println("selection scores: " + score);
                 hands--;
-                //TODO:loop throue adding the scored points to the total one by one
+                wait(3);
+                
+                System.out.println("test");
+                for(int i = score; score > 1; i--){
+                    if(!(i <= score)){
+                        score -=i;
+                        G1.setScore(G1.getScore() + i);
+                        System.out.println("Total: " + G1.getScore());
+                        System.out.println("Score: " + score);
+                    }
+                    else{
+                        G1.setScore(G1.getScore() + score);
+                        score = 0;
+                    }
+                    wait(1);
+                }
             }
             else if(sel == 2){
                 System.out.println("selection is discarded");
@@ -178,16 +196,10 @@ public class Main {
                 Hand.getCards().addAll(select.getCards());
                 continue;
             }
-            //waits some time to let the user see their score 
-            //maby add to the play if to stop before the add anmation 
-            try {
-                TimeUnit.SECONDS.sleep(3); 
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
             select.getCards().clear();
             //repopulate hand 
             Hand.getCards().addAll(CardDeck.drawHand(8 - Hand.getCards().size()));
+            Hand.getCards().sort(Comparator.comparing(PlayingCard::getRank));
             Clear.screen();
         }
         if(G1.getScore() > blind.getTargetScore()){
@@ -196,12 +208,15 @@ public class Main {
         }
         else{
             System.out.println("you lose");
-            try {
-                TimeUnit.SECONDS.sleep(3); 
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
+            wait(3);
             System.exit(0);
+        }
+    }
+    public static void wait(int sec){
+        try {
+            TimeUnit.SECONDS.sleep(sec); 
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
         }
     }
 }

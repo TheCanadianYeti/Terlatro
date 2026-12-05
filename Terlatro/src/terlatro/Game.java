@@ -24,8 +24,6 @@ public class Game {
     private double chips;
     private int money;
 
-    private Scanner inp = new Scanner(System.in);
-
     public Game(String name) {
         this.name = name;
         players = new ArrayList<Player>();
