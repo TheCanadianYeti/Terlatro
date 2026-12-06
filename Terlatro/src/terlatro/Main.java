@@ -29,7 +29,6 @@ public class Main {
         Blind bigBlind = Blind.createBigBlind(1);
         Blind BossBlind = Blind.createBossBlind(1);
 
-        shop();
         gameScreen(smallBlind);
         shop();
         gameScreen(bigBlind);
@@ -192,6 +191,8 @@ public class Main {
                     sel = scan.nextInt();
                     if(sel > 3)
                         System.out.println("invalid input, enter a number less then 4");
+                    else if(sel == 2 && discards == 0)
+                        System.out.println("out of discards, do somthing else");
                     else
                         con = false;
                 } catch (Exception e) {
@@ -212,7 +213,12 @@ public class Main {
                     G1.setScore(G1.getScore() + 1);
                     System.out.println("Total: " + G1.getScore());
                     System.out.println("Score: " + score);
-                    wait(0.8);
+                    if(score % 100 == 0)
+                        wait(0.8);
+                    else if(score % 1000 == 0)
+                        wait(0.5);
+                    else
+                        wait(0.1);
                     Clear.screen();
                 }
             }
@@ -234,6 +240,7 @@ public class Main {
         if(G1.getScore() > blind.getTargetScore()){
             System.out.println("you win");
             G1.setMoney(G1.getMoney() + blind.getReward() + hands);
+            G1.setScore(0);
         }
         else{
             System.out.println("you lose");

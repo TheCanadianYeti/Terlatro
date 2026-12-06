@@ -225,7 +225,13 @@ public class GroupOfCards<T extends Card> {
         sum +=  c.getRank().getDefaultChips();
         
         }
-        return (int) ((sum + G1.getChips()) * G1.getMult());
+
+        calcJoker(playedHand, G1);
+
+        int temp = (int) ((sum + G1.getChips()) * G1.getMult());
+        G1.setChips(0);
+        G1.setMult(0);
+        return temp;
         }//calcHand
 
     //the card values and the jokers 

@@ -19,10 +19,10 @@ public class Game {
 
     private final String name;//the title of the game
     private ArrayList<Player> players;// the players of the game
-    private int score; //Does NOT require a setter. score is automatically incremented.
+    private int score; 
     private double mult;
     private double chips;
-    private int money = 100;
+    private int money;
 
     public Game(String name) {
         this.name = name;
