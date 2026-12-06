@@ -228,6 +228,7 @@ public class Main {
             }
             else if(sel == 3){
                 Hand.getCards().addAll(select.getCards());
+                Hand.getCards().sort(Comparator.comparing(PlayingCard::getRank));
                 Clear.screen();
                 continue;
             }

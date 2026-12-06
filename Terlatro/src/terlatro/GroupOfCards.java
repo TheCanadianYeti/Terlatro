@@ -125,36 +125,32 @@ public class GroupOfCards<T extends Card> {
             
         //OK
         if (playedHand.size() == 5) {
-        boolean threeTwo = playedHand.get(0).getRank() == playedHand.get(2).getRank() &&
+            boolean threeTwo = playedHand.get(0).getRank() == playedHand.get(2).getRank() &&
                            playedHand.get(3).getRank() == playedHand.get(4).getRank(); 
 
-        boolean twoThree = playedHand.get(0).getRank() == playedHand.get(1).getRank() && 
+            boolean twoThree = playedHand.get(0).getRank() == playedHand.get(1).getRank() && 
                            playedHand.get(2).getRank() == playedHand.get(4).getRank();   
 
-        if (threeTwo || twoThree) {
-            fullHouse = true;
-        }
-    }
+            if (threeTwo || twoThree) {
+                fullHouse = true;
+            }
 
+            if(playedHand.get(0).getRank().ordinal() == playedHand.get(1).getRank().ordinal()-1  &&
+                        playedHand.get(1).getRank().ordinal() == playedHand.get(2).getRank().ordinal() -1 &&
+                        playedHand.get(2).getRank().ordinal()== playedHand.get(3).getRank().ordinal() -1&&
+                        playedHand.get(3).getRank().ordinal()== playedHand.get(4).getRank().ordinal() -1){
+                straight = true;
+            }
         
-        
-        //NOT OK
-        if(playedHand.get(0).getRank().ordinal() == playedHand.get(1).getRank().ordinal()-1  &&
-                    playedHand.get(1).getRank().ordinal() == playedHand.get(2).getRank().ordinal() -1 &&
-                    playedHand.get(2).getRank().ordinal()== playedHand.get(3).getRank().ordinal() -1&&
-                    playedHand.get(3).getRank().ordinal()== playedHand.get(4).getRank().ordinal() -1){
-            straight = true;
+            //OK
+            if(playedHand.get(0).getSuit() == playedHand.get(1).getSuit() 
+                        && playedHand.get(1).getSuit() == playedHand.get(2).getSuit() 
+                        && playedHand.get(2).getSuit() == playedHand.get(3).getSuit() 
+                        && playedHand.get(3).getSuit() == playedHand.get(4).getSuit()){
+                flush = true;
+            }
         }
-    
-        //OK
-        if(playedHand.get(0).getSuit() == playedHand.get(1).getSuit() 
-                    && playedHand.get(1).getSuit() == playedHand.get(2).getSuit() 
-                    && playedHand.get(2).getSuit() == playedHand.get(3).getSuit() 
-                    && playedHand.get(3).getSuit() == playedHand.get(4).getSuit()){
-            flush = true;
-        }
-        
-        
+
         
         
             //Full house
@@ -226,7 +222,7 @@ public class GroupOfCards<T extends Card> {
         
         }
 
-        calcJoker(playedHand, G1);
+        //calcJoker(playedHand, G1);
 
         int temp = (int) ((sum + G1.getChips()) * G1.getMult());
         G1.setChips(0);
