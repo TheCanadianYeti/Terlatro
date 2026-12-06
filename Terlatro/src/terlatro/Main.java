@@ -177,6 +177,7 @@ public class Main {
             for(int i = 0; i < selection.length; i++){
                 select.getCards().add(Hand.getCards().get( Integer.parseInt(selection[i]) - 1));
                 System.out.println(select.getCards().get(i).getName() + ", ");
+                
             }
             Hand.getCards().removeAll(select.getCards());
             System.out.println("\nthis combo is " + select.calcCombo(select.getCards(), G1));

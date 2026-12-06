@@ -20,6 +20,8 @@ public class GroupOfCards<T extends Card> {
     //The group of cards, stored in an ArrayList
     private ArrayList<T> cards;
     private int size;//the size of the grouping
+    private int handChips;
+    private int handMult;
     
     //i think you coud do this with generics so that we could type cast the 
     //arraylist to one of cards children  children but i dont know how 
@@ -27,7 +29,6 @@ public class GroupOfCards<T extends Card> {
         this.size = size;
         cards = new ArrayList<T>();
     }
-
     /**
      * A method that will get the group of cards as an ArrayList
      *
@@ -72,103 +73,158 @@ public class GroupOfCards<T extends Card> {
         }
         return d;
     }
-      public String calcCombo(ArrayList<PlayingCard> playedHand, Game G1){
-        playedHand.sort(Comparator.comparing(PlayingCard::getRank));
+  public String calcCombo(ArrayList<PlayingCard> playedHand, Game G1){
+      playedHand.sort(Comparator.comparing(PlayingCard::getRank));
+//      String cardType = Card.SUIT;
+//      String cardRank = Card.Rank;
 
+//        int n;
+//        for(n = 0; cardCount <=5; n++){
+//          playedHand.get(n).getRank();
+//        }
+        
+        
         boolean pair= false;
         boolean twoPair = false;
         boolean threeKind = false;
+        boolean straight = false;
+        boolean flush = false;
         boolean fullHouse = false;
-        for(int n = 1;n >= playedHand.size(); n++){
-            if(playedHand.get(n).getRank() == playedHand.get(n-1).getRank())
-                pair = true;
-        }
-        for(int n = 1;n >= playedHand.size(); n++){
-            if(playedHand.get(1).getRank() == playedHand.get(2).getRank() 
-                && playedHand.get(3).getRank() == playedHand.get(4).getRank())
-                twoPair = true;
-        }
-        for(int n = 1;n >= playedHand.size(); n++){
-        if(playedHand.get(1).getRank() == playedHand.get(2).getRank() &&
-                playedHand.get(2).getRank() == playedHand.get(3).getRank()){
-            threeKind = true;
-            }
-        }
-        for(int n = 1;n >= playedHand.size(); n++){
-        if(playedHand.get(1).getRank() == playedHand.get(2).getRank() 
-                    && playedHand.get(2).getRank()== playedHand.get(3).getRank() 
-                    && playedHand.get(4).getRank() == playedHand.get(5).getRank()){
-            fullHouse = true;
-            }
-        }
-        
-        //Pair
-        if(pair){
-        G1.setMult(G1.getMult() + 2);
-        G1.setChips(G1.getChips() + 10);
-        
-        return "Pair";
-        }
-        
-        //Two pair
-        else if(twoPair){
-        G1.setMult(G1.getMult() + 2);
-        G1.setChips(G1.getChips() + 20);
-        
-        return "Two-Pair";
-        
-        }
-        //Three of a kind
-        else if(threeKind){
-        System.out.println("Three of a Kind");
-        G1.setMult(G1.getMult() + 3);
-        G1.setChips(G1.getChips() + 30);
-        
-        return "Three of a Kind";
-        }
-        
-        if(playedHand.size()==5){
-        
-            //Straight
-            if(playedHand.get(1).getRank().getDefaultChips() == playedHand.get(2).getRank().getDefaultChips() + 1 &&
-                    playedHand.get(2).getRank().getDefaultChips() == playedHand.get(3).getRank().getDefaultChips() + 1 &&
-                    playedHand.get(4).getRank().getDefaultChips() < playedHand.get(5).getRank().getDefaultChips() + 1){
-            G1.setMult(G1.getMult() + 4);
-            G1.setChips(G1.getChips() + 30);   
+        String value = "";
+        int pairCount = 0;
+        int threeCount = 0;
 
-            return "Straight";
+        
+        
+        
+        for (int n = 1; n < playedHand.size(); n++) {
+            if (playedHand.get(n).getRank() == playedHand.get(n - 1).getRank()) {
+                pairCount++;
+                n++;
             }
-            //Flush
-            else if(playedHand.get(1).getSuit() == playedHand.get(2).getSuit() 
-                    && playedHand.get(2).getSuit() == playedHand.get(3).getSuit() 
-                    && playedHand.get(3).getSuit() == playedHand.get(4).getSuit() 
-                    && playedHand.get(4).getSuit() == playedHand.get(5).getSuit()){
-            G1.setMult(G1.getMult() + 4);
-            G1.setChips(G1.getChips() + 35);   
-            return "Flush";
+        }
+            //OK
+            if (pairCount == 1){
+                pair = true;
             }
-            //Full house
-            else if(fullHouse){
-            G1.setMult(G1.getMult() + 4);
-            G1.setChips(G1.getChips() + 40);   
-            return "Full House";
+            //OK
+            if (pairCount >= 2) {
+                twoPair = true;
+            }
+            
+            
+            //OK
+            for(int n = 2;n <= playedHand.size() - 1; n++){
+            if(playedHand.get(n).getRank() == playedHand.get(n-1).getRank() &&
+                playedHand.get(n-1).getRank() == playedHand.get(n-2).getRank()){
+            threeKind = true;
+            threeCount++;
+            n++;
             }
         }
             
-        else{
-        G1.setMult(G1.getMult() + 1);
-        G1.setChips(G1.getChips() + 40);
-                
-        return "High Card";
-                }
-        return "";
-    }//calcHand
+        //OK
+        if (playedHand.size() == 5) {
+        boolean threeTwo = playedHand.get(0).getRank() == playedHand.get(2).getRank() &&
+                           playedHand.get(3).getRank() == playedHand.get(4).getRank(); 
 
+        boolean twoThree = playedHand.get(0).getRank() == playedHand.get(1).getRank() && 
+                           playedHand.get(2).getRank() == playedHand.get(4).getRank();   
+
+        if (threeTwo || twoThree) {
+            fullHouse = true;
+        }
+    }
+
+        
+        
+        //NOT OK
+        if(playedHand.get(0).getRank().ordinal() == playedHand.get(1).getRank().ordinal()-1  &&
+                    playedHand.get(1).getRank().ordinal() == playedHand.get(2).getRank().ordinal() -1 &&
+                    playedHand.get(2).getRank().ordinal()== playedHand.get(3).getRank().ordinal() -1&&
+                    playedHand.get(3).getRank().ordinal()== playedHand.get(4).getRank().ordinal() -1){
+            straight = true;
+        }
+    
+        //OK
+        if(playedHand.get(0).getSuit() == playedHand.get(1).getSuit() 
+                    && playedHand.get(1).getSuit() == playedHand.get(2).getSuit() 
+                    && playedHand.get(2).getSuit() == playedHand.get(3).getSuit() 
+                    && playedHand.get(3).getSuit() == playedHand.get(4).getSuit()){
+            flush = true;
+        }
+        
+        
+        
+        
+            //Full house
+            if(fullHouse){
+            G1.getMult();
+            G1.getChips();   
+            value = "Full House";
+            return value;
+            }
+            
+            //Straight
+            else if(straight){
+            G1.getMult();
+         
+            G1.getChips();   
+            value = "Straight";
+            }
+            //Flush
+            else if(flush){
+            G1.getMult();
+            G1.getChips();   
+            value = "Flush";
+            
+            }
+            
+                
+        //Three of a kind
+        if(threeKind){
+        G1.getMult();
+        G1.getChips();
+        
+        value = "Three of a Kind";
+        return value;
+        }
+            
+        //Pair
+        else if(pair){
+            
+        G1.getMult();
+        G1.getChips() ;
+        
+        value = "Pair";
+        }
+        
+        
+        //Two pair
+        else if(twoPair){
+        G1.getMult();
+        G1.getChips();
+        
+        value = "Two-Pair";
+        
+        
+        }
+        
+        else if(!pair && !twoPair && !threeKind && !flush && !straight && !fullHouse){
+            G1.getMult();
+            G1.getChips();
+            value="High Card";
+            
+            }
+        return value;
+        
+    }//calcCombo
     public int calcHand(ArrayList<PlayingCard> playedHand, Game G1){
         //Adding all values in hand to calculate default sum of default chips
         int sum = 0;
         for(PlayingCard c : playedHand){
         sum +=  c.getRank().getDefaultChips();
+        
         }
         return (int) ((sum + G1.getChips()) * G1.getMult());
         }//calcHand
