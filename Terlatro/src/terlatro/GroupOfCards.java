@@ -73,8 +73,8 @@ public class GroupOfCards<T extends Card> {
         }
         return d;
     }
-  public String calcCombo(ArrayList<PlayingCard> playedHand, Game G1){
-      playedHand.sort(Comparator.comparing(PlayingCard::getRank));
+    public String calcCombo(ArrayList<PlayingCard> playedHand, Game G1){
+        playedHand.sort(Comparator.comparing(PlayingCard::getRank));
 //      String cardType = Card.SUIT;
 //      String cardRank = Card.Rank;
 
@@ -126,10 +126,10 @@ public class GroupOfCards<T extends Card> {
         //OK
         if (playedHand.size() == 5) {
             boolean threeTwo = playedHand.get(0).getRank() == playedHand.get(2).getRank() &&
-                           playedHand.get(3).getRank() == playedHand.get(4).getRank(); 
+                playedHand.get(3).getRank() == playedHand.get(4).getRank(); 
 
             boolean twoThree = playedHand.get(0).getRank() == playedHand.get(1).getRank() && 
-                           playedHand.get(2).getRank() == playedHand.get(4).getRank();   
+                playedHand.get(2).getRank() == playedHand.get(4).getRank();   
 
             if (threeTwo || twoThree) {
                 fullHouse = true;
@@ -155,31 +155,36 @@ public class GroupOfCards<T extends Card> {
         
             //Full house
             if(fullHouse){
-            G1.setMult(G1.getMult() + 4);
-            G1.setChips(G1.getChips() + 40);   
+                pairCount = 0;
+                threeCount = 0;
+            G1.setMult(4);
+            G1.setChips(40);
+            System.out.println("Full House");   
             value = "Full House";
             return value;
             }
             
             //Straight
             else if(straight){
-            G1.setMult(G1.getMult() + 4);
-            G1.setChips(G1.getChips() + 30);   
+            G1.setMult( 4);
+            G1.setChips(30);   
             value = "Straight";
             }
             //Flush
             else if(flush){
-            G1.setMult(G1.getMult() + 4);
-            G1.setChips(G1.getChips() + 35);   
+            G1.setMult( 4);
+            G1.setChips( 35);   
             value = "Flush";
             
             }
             
                 
         //Three of a kind
-        if(threeKind){
-        G1.setMult(G1.getMult() + 3);
-        G1.setChips(G1.getChips() + 30);
+        else if(threeKind){
+
+            System.out.println("Three of a Kind");
+        G1.setMult(3);
+        G1.setChips( 30);
         
         value = "Three of a Kind";
         return value;
@@ -187,9 +192,9 @@ public class GroupOfCards<T extends Card> {
             
         //Pair
         else if(pair){
-            
-        G1.setMult(G1.getMult() +2);
-        G1.setChips(G1.getChips() +10);
+            System.out.println("Pair");
+        G1.setMult(2);
+        G1.setChips(10);
         
         value = "Pair";
         }
@@ -197,8 +202,8 @@ public class GroupOfCards<T extends Card> {
         
         //Two pair
         else if(twoPair){
-        G1.setMult(G1.getMult() +2);
-        G1.setChips(G1.getChips() + 20);
+        G1.setMult(2);
+        G1.setChips(20);
         
         value = "Two-Pair";
         
@@ -206,8 +211,8 @@ public class GroupOfCards<T extends Card> {
         }
         
         else if(!pair && !twoPair && !threeKind && !flush && !straight && !fullHouse){
-            G1.setMult(G1.getMult() + 1);
-            G1.setChips(G1.getChips() + 5);
+            G1.setMult(1);
+            G1.setChips(5);
             value="High Card";
             
             }
@@ -243,8 +248,8 @@ public class GroupOfCards<T extends Card> {
         else if(card.getJokerType().equals(card.getJokerType().GREEDY_JOKER)){
             for(PlayingCard c: playedHand){
                 if(c.getRank().equals(c.getSuit().DIAMONDS))
-                G1.setMult(G1.getMult() + 3);
-            }
+                    G1.setMult(G1.getMult() + 3);
+                }
         }
         
         //Lusty Joker
@@ -258,36 +263,34 @@ public class GroupOfCards<T extends Card> {
         else if(card.getJokerType().equals(card.getJokerType().GLUTTONOUS_JOKER)){
             for(PlayingCard c: playedHand){
                 if(c.getRank().equals(c.getSuit().CLUBS))
-                 G1.setMult(G1.getMult() + 3);
+                    G1.setMult(G1.getMult() + 3);
+                }
             }
-        }
         //Half Joker
         else if(playedHand.size() < 3){
-             G1.setMult(G1.getMult() + 20);
+            G1.setMult(G1.getMult() + 20);
         }
         
         //Lusty Joker
         else if(card.getJokerType().equals(card.getJokerType().LUSTY_JOKER)){
             for(PlayingCard c: playedHand){
                 if(c.getRank().equals(c.getSuit().HEARTS))
-                 G1.setMult(G1.getMult() + 3);
+                    G1.setMult(G1.getMult() + 3);
             }
         }
         //The Duo
         else if (card.getJokerType().equals(card.getJokerType().THE_DUO)){
-             for(int n = 1;n >= playedHand.size(); n++){
+            for(int n = 1;n >= playedHand.size(); n++){
                 if(playedHand.get(n).getRank() == playedHand.get(n+1).getRank()){
-                    game.setMult(game.getMult() * 0.2);
+                    G1.setMult(G1.getMult() * 0.2);
                 }
             }
         }
-        
         return game.getMult();
-    }
-    
     }
     @Override
     public String toString(){
         return "deck size: " + cards.size();
     }
 }//end class
+
