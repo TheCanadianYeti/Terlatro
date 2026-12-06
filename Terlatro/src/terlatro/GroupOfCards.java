@@ -159,23 +159,22 @@ public class GroupOfCards<T extends Card> {
         
             //Full house
             if(fullHouse){
-            G1.getMult();
-            G1.getChips();   
+            G1.setMult(G1.getMult() + 4);
+            G1.setChips(G1.getChips() + 40);   
             value = "Full House";
             return value;
             }
             
             //Straight
             else if(straight){
-            G1.getMult();
-         
-            G1.getChips();   
+            G1.setMult(G1.getMult() + 4);
+            G1.setChips(G1.getChips() + 30);   
             value = "Straight";
             }
             //Flush
             else if(flush){
-            G1.getMult();
-            G1.getChips();   
+            G1.setMult(G1.getMult() + 4);
+            G1.setChips(G1.getChips() + 35);   
             value = "Flush";
             
             }
@@ -183,8 +182,8 @@ public class GroupOfCards<T extends Card> {
                 
         //Three of a kind
         if(threeKind){
-        G1.getMult();
-        G1.getChips();
+        G1.setMult(G1.getMult() + 3);
+        G1.setChips(G1.getChips() + 30);
         
         value = "Three of a Kind";
         return value;
@@ -193,8 +192,8 @@ public class GroupOfCards<T extends Card> {
         //Pair
         else if(pair){
             
-        G1.getMult();
-        G1.getChips() ;
+        G1.setMult(G1.getMult() +2);
+        G1.setChips(G1.getChips() +10);
         
         value = "Pair";
         }
@@ -202,8 +201,8 @@ public class GroupOfCards<T extends Card> {
         
         //Two pair
         else if(twoPair){
-        G1.getMult();
-        G1.getChips();
+        G1.setMult(G1.getMult() +2);
+        G1.setChips(G1.getChips() + 20);
         
         value = "Two-Pair";
         
@@ -211,8 +210,8 @@ public class GroupOfCards<T extends Card> {
         }
         
         else if(!pair && !twoPair && !threeKind && !flush && !straight && !fullHouse){
-            G1.getMult();
-            G1.getChips();
+            G1.setMult(G1.getMult() + 1);
+            G1.setChips(G1.getChips() + 5);
             value="High Card";
             
             }
