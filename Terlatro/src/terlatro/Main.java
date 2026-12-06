@@ -14,7 +14,6 @@ public class Main {
         static  Game G1 = new Game("talatro");
         static  GroupOfCards<JokerCard> Jokers = new GroupOfCards<JokerCard>(5);
         static GroupOfCards<PlayingCard> CardDeck = GroupOfCards.standardDeck();
-        static  Blind smallBlind = Blind.createSmallBlind(1);
         static Scanner scan = new Scanner(System.in);
         
     public static void main(String[] args) {
@@ -26,51 +25,85 @@ public class Main {
         if (FullscreenLauncher.relaunchIfNeeded(args, Main.class)) {
             return;
         }
+        Blind smallBlind = Blind.createSmallBlind(1);
+        Blind bigBlind = Blind.createBigBlind(1);
+        Blind BossBlind = Blind.createBossBlind(1);
+
+        shop();
         gameScreen(smallBlind);
+        shop();
+        gameScreen(bigBlind);
+        shop();
+        gameScreen(BossBlind);
         shop();
         
     }
     public static void shop(){
-        System.out.println("Money: " + G1.getMoney());
-        System.out.println("");
         JokerCard O1 = JokerCard.createRandomJoker();
         JokerCard O2 = JokerCard.createRandomJoker();
         JokerCard O3 = JokerCard.createRandomJoker();
-        System.out.println(O1.toString());
-        System.out.println(O2.toString());
-        System.out.println(O3.toString());
-        System.out.println("Select a Joker that you have the money for(1-3) or 4 to exit");
-        int sel = scan.nextInt();
-        scan.nextLine();
-        if(sel == 1){
-            if(G1.getMoney() == O1.getCost()){
-                System.out.println("you got " + O1.getName());
-                Jokers.getCards().add(O1);
+
+        boolean o1 = true;
+        boolean o2 = true;
+        boolean o3 = true;
+        while (true) {
+            System.out.println("Money: " + G1.getMoney());
+            System.out.println("");
+
+            if(o1)
+                System.out.println(O1.toString());
+            else
+                System.out.println("Card 1, Sold");
+            if(o2)
+                System.out.println(O2.toString());
+            else
+                System.out.println("Card 2, Sold");
+            if(o3)
+                System.out.println(O3.toString());
+            else
+                System.out.println("Card 3, Sold");
+            System.out.println("Select a Joker that you have the money for(1-3) or 4 to exit");
+            int sel = scan.nextInt();
+            scan.nextLine();
+            if(sel == 1){
+                if(G1.getMoney() >= O1.getCost()){
+                    System.out.println("you got " + O1.getName());
+                    Jokers.getCards().add(O1);
+                    G1.setMoney(G1.getMoney() - O1.getCost());
+                    o1 = false;
+                }
+                else{
+                    System.out.println("you dont have enough money for that ");
+                }
+                wait(2);
             }
-            else{
-                System.out.println("you dont have enough money for that ");
+            else if(sel == 2){
+                if(G1.getMoney() >= O2.getCost()){
+                    System.out.println("you got " + O2.getName());
+                    Jokers.getCards().add(O2);
+                    o2 = false;
+                }
+                else{
+                    System.out.println("you dont have enough money for that ");
+                }
+                wait(2);
             }
-        }
-        else if(sel == 2){
-            if(G1.getMoney() == O2.getCost()){
-                System.out.println("you got " + O2.getName());
-                Jokers.getCards().add(O2);
+            else if(sel == 3){
+                if(G1.getMoney() >= O3.getCost()){
+                    System.out.println("you got " + O3.getName());
+                    Jokers.getCards().add(O3);
+                    o3 = false;
+                }
+                else{
+                    System.out.println("you dont have enough money for that ");
+                }
+                wait(2);
             }
-            else{
-                System.out.println("you dont have enough money for that ");
+            else if(sel == 4 ){
+                Clear.screen();
+                return;
             }
-        }
-        else if(sel == 3){
-            if(G1.getMoney() == O3.getCost()){
-                System.out.println("you got " + O3.getName());
-                Jokers.getCards().add(O3);
-            }
-            else{
-                System.out.println("you dont have enough money for that ");
-            }
-        }
-        else if(sel == 4 ){
-            return;
+            Clear.screen();
         }
     }
 
@@ -199,7 +232,7 @@ public class Main {
         }
         if(G1.getScore() > blind.getTargetScore()){
             System.out.println("you win");
-            G1.setMoney(G1.getMoney() + blind.getReward());
+            G1.setMoney(G1.getMoney() + blind.getReward() + hands);
         }
         else{
             System.out.println("you lose");

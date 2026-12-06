@@ -22,7 +22,7 @@ public class Game {
     private int score; //Does NOT require a setter. score is automatically incremented.
     private double mult;
     private double chips;
-    private int money;
+    private int money = 100;
 
     public Game(String name) {
         this.name = name;
