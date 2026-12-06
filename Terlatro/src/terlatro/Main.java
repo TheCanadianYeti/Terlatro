@@ -203,7 +203,7 @@ public class Main {
 
             scan.nextLine();
             if(sel == 1){
-                int score = select.calcHand(select.getCards(), G1);
+                double score = select.calcHand(select.getCards(), G1);
                 System.out.println("selection scores: " + score);
                 hands--;
                 wait(3);
