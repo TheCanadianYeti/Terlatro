@@ -273,11 +273,18 @@ public class GroupOfCards<T extends Card> {
                  G1.setMult(G1.getMult() + 3);
             }
         }
-        //The Duo. If the joker array is < 0 and it's none of the above, it's
-        //this one.
-        else{
-             G1.setMult(G1.getMult() * 0.2);
+        //The Duo
+        else if (card.getJokerType().equals(card.getJokerType().THE_DUO)){
+             for(int n = 1;n >= playedHand.size(); n++){
+                if(playedHand.get(n).getRank() == playedHand.get(n+1).getRank()){
+                    game.setMult(game.getMult() * 0.2);
+                }
+            }
         }
+        
+        return game.getMult();
+    }
+    
     }
     @Override
     public String toString(){
