@@ -231,7 +231,7 @@ public class GroupOfCards<T extends Card> {
         }//calcHand
 
     //the card values and the jokers 
-        public double calcJoker(ArrayList<PlayingCard> playedHand, Game G1){
+        public void calcJoker(ArrayList<PlayingCard> playedHand, Game G1){
         JokerCard card = new JokerCard();
         
         //joker
@@ -278,8 +278,6 @@ public class GroupOfCards<T extends Card> {
         else{
              G1.setMult(G1.getMult() * 0.2);
         }
-        
-        return G1.getMult();
     }
     @Override
     public String toString(){
