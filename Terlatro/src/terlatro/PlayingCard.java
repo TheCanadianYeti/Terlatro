@@ -80,7 +80,6 @@ public class PlayingCard extends Card {
     //Top of card
     public String top(GroupOfCards<PlayingCard> hand, Game G1){
         String value = "";
-        System.out.println("\n");
         for(int n = 0;n <= hand.getCards().size() -1; n++){
             if(hand.getCards().get(n).getRank().ordinal() == 0){
                 value+=" ║2    ║";//4 LINES BETWEEN ║AND ║

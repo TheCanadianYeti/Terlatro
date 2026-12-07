@@ -318,7 +318,7 @@ public class Main {
         String borderTop = "╔═════╗ ".repeat(cards.getCards().size()).trim();
         String borderBot = "╚═════╝ ".repeat(cards.getCards().size()).trim();
         PlayingCard first = cards.getCards().get(0);
-        System.out.print(" " +borderTop);
+        System.out.println(" " +borderTop);
         System.out.println(first.top(cards, G1));
         System.out.println(first.mid(cards, G1));
         System.out.println(first.bot(cards, G1));
