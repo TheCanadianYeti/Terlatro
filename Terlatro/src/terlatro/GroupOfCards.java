@@ -9,6 +9,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 
+import terlatro.JokerCard.JokerType;
+
 /**
  * A concrete class that represents any grouping of cards for a Game. HINT, you might want to subclass this more than
  * once. The group of cards has a maximum size attribute which is flexible for reuse.
@@ -22,7 +24,7 @@ public class GroupOfCards<T extends Card> {
     private int size;//the size of the grouping
     private int handChips;
     private int handMult;
-    
+    private  boolean DEBUG = true;
     //i think you coud do this with generics so that we could type cast the 
     //arraylist to one of cards children  children but i dont know how 
     public GroupOfCards(int size) {
@@ -217,79 +219,85 @@ public class GroupOfCards<T extends Card> {
     }//calcCombo
 
 
-    public int calcHand(ArrayList<PlayingCard> playedHand, Game G1){
+    public int calcHand(ArrayList<PlayingCard> playedHand, Game G1, GroupOfCards<JokerCard> Jokers){
         //Adding all values in hand to calculate default sum of default chips
         int sum = 0;
-        ArrayList<JokerCard> jokers = new ArrayList<JokerCard>();
 
-        for(PlayingCard c : playedHand){
+        for(PlayingCard c : playedHand)
+            sum +=  c.getRank().getDefaultChips();
 
-                sum +=  c.getRank().getDefaultChips();
-                sum += calcCombo(playedHand, G1);
-            
-                if(!jokers.isEmpty()){
-                sum +=  c.getRank().getDefaultChips();
-                sum += calcJoker(playedHand, G1);
+        calcJoker(playedHand, G1, Jokers);
+
+        sum += G1.getChips();
+        sum *= G1.getMult();
+
+        if(DEBUG){
+            System.out.println("Chips: " + G1.getChips());
+            System.out.println("Multi: " + G1.getMult()); 
         }
-    }
-        
-        //calcJoker(playedHand, G1);
-
         return sum;
         }//calcHand
 
     // //the card values and the jokers 
-        public int calcJoker(ArrayList<PlayingCard> playedHand, Game G1){
-        JokerCard card = new JokerCard();
-        
+        public void calcJoker(ArrayList<PlayingCard> playedHand, Game G1, GroupOfCards<JokerCard> Jokers){
+
         //joker
-        if(card.getJokerType().equals(card.getJokerType().JOKER)){
-            G1.setMult(4);
+        if(Jokers.getCards().stream()
+            .anyMatch(JokerCard -> JokerCard.getJokerType() == JokerType.JOKER)){
+            if(DEBUG)
+                System.out.println("JOKER is played");
+            G1.setMult(G1.getMult() + 4);
         }
         
         //greedy joker
-        else if(card.getJokerType().equals(card.getJokerType().GREEDY_JOKER)){
+        if(Jokers.getCards().stream()
+            .anyMatch(JokerCard -> JokerCard.getJokerType() == JokerType.GREEDY_JOKER)){
             for(PlayingCard c: playedHand){
-                if(c.getRank().equals(c.getSuit().DIAMONDS))
-                    G1.setMult(3);
+                if(c.getSuit().equals(PlayingCard.Suit.DIAMONDS))
+                    G1.setMult(G1.getMult() + 3);
                 }
         }
         
         //Lusty Joker
-        else if(card.getJokerType().equals(card.getJokerType().LUSTY_JOKER)){
+        if(Jokers.getCards().stream()
+            .anyMatch(JokerCard -> JokerCard.getJokerType() == JokerType.LUSTY_JOKER)){
             for(PlayingCard c: playedHand){
-                if(c.getRank().equals(c.getSuit().HEARTS))
-                G1.setMult(3);
+                if(c.getSuit().equals(PlayingCard.Suit.HEARTS))
+                G1.setMult(G1.getMult() + 3);
             }
         }
         //Gluttonous Joker
-        else if(card.getJokerType().equals(card.getJokerType().GLUTTONOUS_JOKER)){
+        if(Jokers.getCards().stream()
+            .anyMatch(JokerCard -> JokerCard.getJokerType() == JokerType.GLUTTONOUS_JOKER)){
             for(PlayingCard c: playedHand){
-                if(c.getRank().equals(c.getSuit().CLUBS))
-                    G1.setMult(3);
+                if(c.getRank().equals(PlayingCard.Suit.CLUBS))
+                    G1.setMult(G1.getMult() + 3);
                 }
             }
-        //Half Joker
-        else if(playedHand.size() < 3){
-            G1.setMult(20);
-        }
         
-        //Lusty Joker
-        else if(card.getJokerType().equals(card.getJokerType().LUSTY_JOKER)){
+        //Wrathful Joker
+        if(Jokers.getCards().stream()
+            .anyMatch(JokerCard -> JokerCard.getJokerType() == JokerType.WRATHFUL_JOKER)){
             for(PlayingCard c: playedHand){
-                if(c.getRank().equals(c.getSuit().HEARTS))
-                    G1.setMult(3);
+                if(c.getSuit().equals(PlayingCard.Suit.SPADES))
+                    G1.setMult(G1.getMult() + 3);
             }
+        }
+
+        //Half Joker
+        if(playedHand.size() < 3 && Jokers.getCards().stream()
+            .anyMatch(JokerCard -> JokerCard.getJokerType() == JokerType.HALF_JOKER)){
+            G1.setMult(G1.getMult() + 20);
         }
         //The Duo
-        else if (card.getJokerType().equals(card.getJokerType().THE_DUO)){
+        if (Jokers.getCards().stream()
+            .anyMatch(JokerCard -> JokerCard.getJokerType() == JokerType.THE_DUO)){
             for(int n = 1;n >= playedHand.size(); n++){
                 if(playedHand.get(n).getRank() == playedHand.get(n+1).getRank()){
-                    G1.setMult(G1.getMult() * 1.2);
+                    G1.setMult(G1.getMult() * 2);
                 }
             }
         }
-        return (int) G1.getChips();
     }
     @Override
     public String toString(){

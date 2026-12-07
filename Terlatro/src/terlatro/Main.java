@@ -25,6 +25,10 @@ public class Main {
         if (FullscreenLauncher.relaunchIfNeeded(args, Main.class)) {
             return;
         }
+
+        JokerCard joke = new JokerCard(JokerCard.JokerType.GREEDY_JOKER);
+        Jokers.getCards().add(joke);
+
         Blind smallBlind = Blind.createSmallBlind(1);
         Blind bigBlind = Blind.createBigBlind(1);
         Blind BossBlind = Blind.createBossBlind(1);
@@ -120,15 +124,15 @@ public class Main {
             System.out.println(blind.getName() + " " + blind.getTargetScore());
             System.out.println("");
             
-            System.out.println("Jokers:");
+            System.out.println("Jokers: ");
             if(Jokers.getCards().isEmpty())
                 System.out.println("no Jokers");
             else{
                 for(Card j: Jokers.getCards()){
-                    System.out.print(j.getName() + j.getDescription());
+                    System.out.print(j.getName()+ "; " + j.getDescription());
                 }
             }
-            System.out.println("");
+            System.out.println("\n");
 
             System.out.println("Hands: " + hands);
             System.out.println("Discards: " + discards);
@@ -203,9 +207,10 @@ public class Main {
 
             scan.nextLine();
             if(sel == 1){
-                double score = select.calcHand(select.getCards(), G1);
+                double score = select.calcHand(select.getCards(), G1, Jokers);
                 System.out.println("selection scores: " + score);
                 hands--;
+
                 wait(3);
                 
                 while (score > 0) {
