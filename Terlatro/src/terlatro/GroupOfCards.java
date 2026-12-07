@@ -67,9 +67,8 @@ public class GroupOfCards<T extends Card> {
     }
     public ArrayList<T> drawHand(int num){
         ArrayList<T> d = new ArrayList<T>();
-        for(int i = 0; num > i; i++){
-            d.add(cards.get(i));
-            cards.remove(i);
+        for(int i = 0; i < num && !cards.isEmpty(); i++){
+            d.add(cards.remove(0));
         }
         return d;
     }
