@@ -38,7 +38,7 @@ public class Main {
             return;
         }
         
-        BackgroundMusic.start("/audio/balatro-fullSize.wav"); 
+        BackgroundMusic.start("/audio/balatro.wav"); 
         SplashScreen.showSplash();
         
         JokerCard joke = new JokerCard(JokerCard.JokerType.GREEDY_JOKER);
@@ -216,7 +216,7 @@ public class Main {
             //i dont love doing one of these but i cant think of a better way --Griffin 
             String selection[];
             while(true){
-                System.out.println("select five of your cards by entering their position seprated by a coma");
+                System.out.println("select five of your cards by entering their position seprated by a comma");
                 selection = scan.nextLine().split("\\s*,\\s*");
                 boolean numGreaterThan8 = false;
                 boolean nonNumInArray = false;
