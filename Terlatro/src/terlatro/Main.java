@@ -158,9 +158,19 @@ public class Main {
             System.out.println("");
             
             System.out.println("Hand:");
-            for(Card h: Hand.getCards()){
+            //Visual indicator for top of cards
+            System.out.println("---- ---- ---- ---- ---- ---- ---- ----");
+            for(int n =0;n < 1; n++){
+            for(PlayingCard h: Hand.getCards()){
+                System.out.println(h.top(Hand, G1));
+                System.out.println(h.mid(Hand, G1));
+                System.out.println(h.bot(Hand, G1));
                 System.out.print(h.getName() + ", ");
             }
+        }
+            //visual indicator for bot of cards
+            System.out.println("\n---- ---- ---- ---- ---- ---- ---- ----");
+
             System.out.println("\n------------------");
             //i dont love doing one of these but i cant think of a better way --Griffin 
             String selection[];

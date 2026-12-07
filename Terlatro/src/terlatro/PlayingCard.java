@@ -1,7 +1,5 @@
 package terlatro;
 
-import java.util.Objects;
-
 /**
  * Concrete child class representing a standard playing card in Balatro.
  * Tracks suit, rank, and chip scoring value.
@@ -78,6 +76,129 @@ public class PlayingCard extends Card {
         PlayingCard other = (PlayingCard) obj;
         return chips == other.chips && suit == other.suit && rank == other.rank;
     }
+    //Top of card
+    public String top(GroupOfCards<PlayingCard> hand, Game G1){
+        String value = "";
+        System.out.println("\n");
+        for(int n = 0;n <= hand.getCards().size() -1; n++){
+            if(hand.getCards().get(n).getRank().ordinal() == 0){
+                value+="|2  |";//4 LINES BETWEEN |AND |
+            }
+            else if(hand.getCards().get(n).getRank().ordinal() == 1){
+                value+="|3  |";//4 LINES BETWEEN |AND |
+            }
+            else if(hand.getCards().get(n).getRank() == Rank.FOUR){
+                value+="|4  |";//4 LINES BETWEEN |AND |
+            }
+            else if(hand.getCards().get(n).getRank().ordinal() == 3){
+                value+="|5  |";//4 LINES BETWEEN |AND |
+            }
+            else if(hand.getCards().get(n).getRank().ordinal() == 4){
+                value+="|6  |";//4 LINES BETWEEN |AND |
+            }
+            else if(hand.getCards().get(n).getRank().ordinal() == 5){
+                value+="|7  |";//4 LINES BETWEEN |AND |
+            }
+            else if(hand.getCards().get(n).getRank().ordinal() == 6){
+                value+="|8  |";//4 LINES BETWEEN |AND |
+            }
+            else if(hand.getCards().get(n).getRank().ordinal() == 7){
+                value+="|9  |";//4 LINES BETWEEN |AND |
+            }
+            else if(hand.getCards().get(n).getRank().ordinal() == 8){
+                value+="|10 |";//4 LINES BETWEEN |AND |
+            }
+            else if(hand.getCards().get(n).getRank().ordinal() == 9){
+                value+="|J  |";//4 LINES BETWEEN |AND |
+            }
+            else if(hand.getCards().get(n).getRank().ordinal() == 10){
+                value+="|Q  |";//4 LINES BETWEEN |AND |
+            }
+            else if(hand.getCards().get(n).getRank().ordinal() == 11){
+                value+="|K  |";//4 LINES BETWEEN |AND |
+            }
+            else if(hand.getCards().get(n).getRank().ordinal() == 12){
+                value+="|A  |";//4 LINES BETWEEN |AND |
+            }
+
+            }
+            return value;
+        }
+
+        public String mid(GroupOfCards<PlayingCard> hand, Game G1){
+            String value = ""; //Value to ensure that all of the cards are on the same line
+            for (PlayingCard c : hand.getCards()) {
+        if (c.getSuit().equals(PlayingCard.Suit.DIAMONDS)) {
+            value +="| D |";
+            
+            // value+="|    /\\   |\n" +
+            //        "|    \\/   |";
+        } else if (c.getSuit().equals(PlayingCard.Suit.HEARTS)) {
+            value += "| H |";
+        // value +="| (\\/)\n |" +
+        //          "| \\/    |";
+        } else if (c.getSuit().equals(PlayingCard.Suit.SPADES)) {
+            // value+="|  /\\ |\n"+
+            //        "| (\\/) |";
+
+            value +="| S |";
+        } else if (c.getSuit().equals(PlayingCard.Suit.CLUBS)) {
+            //Would be nice but god it's a mess
+            //  value+="|   () |\n" +
+            //         "| ()|() |";
+            value +="| C |";
+        }
+    }
+    return value;
+}
+    
+    public String bot(GroupOfCards<PlayingCard> hand, Game G1){
+        String value = "";
+        for(int n = 0;n <= hand.getCards().size() -1; n++){
+            if(hand.getCards().get(n).getRank().ordinal() == 0){
+                value +="|  2|";//4 LINES BETWEEN |AND |
+            }
+            else if(hand.getCards().get(n).getRank().ordinal() == 1){
+                value+="|  3|";//4 LINES BETWEEN |AND |
+            }
+            else if(hand.getCards().get(n).getRank().ordinal() == 2){
+                value+="|  4|";//4 LINES BETWEEN |AND |
+            }
+            else if(hand.getCards().get(n).getRank().ordinal() == 3){
+                value+="|  5|";//4 LINES BETWEEN |AND |
+            }
+            else if(hand.getCards().get(n).getRank().ordinal() == 4){
+                value+="|  6|";//4 LINES BETWEEN |AND |
+            }
+            else if(hand.getCards().get(n).getRank().ordinal() == 5){
+                value+="|  7|";//4 LINES BETWEEN |AND |
+            }
+            else if(hand.getCards().get(n).getRank().ordinal() == 6){
+                value+="|  8|";//4 LINES BETWEEN |AND |
+            }
+            else if(hand.getCards().get(n).getRank().ordinal() == 7){
+                value+="|  9|";//4 LINES BETWEEN |AND |
+            }
+            else if(hand.getCards().get(n).getRank().ordinal() == 8){
+                value+="| 10|";//4 LINES BETWEEN |AND |
+            }
+            else if(hand.getCards().get(n).getRank().ordinal() == 9){
+                value+="|  J|";//4 LINES BETWEEN |AND |
+            }
+            else if(hand.getCards().get(n).getRank().ordinal() == 10){
+                value+="|  Q|";//4 LINES BETWEEN |AND |
+            }
+            else if(hand.getCards().get(n).getRank().ordinal() == 11){
+                value+="|  K|";//4 LINES BETWEEN |AND |
+            }
+            else if(hand.getCards().get(n).getRank().ordinal() == 12){
+                value+="|  A|";//4 LINES BETWEEN |AND |
+            }
+
+            }
+            return value;
+        }
+
 
     @Override
     public String toString() {
