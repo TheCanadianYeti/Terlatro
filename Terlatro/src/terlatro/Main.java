@@ -8,7 +8,7 @@ import java.util.Scanner;
 import java.util.concurrent.TimeUnit;
 /**
  *
- * @author Marcus
+ * @author Marcus Podnar
  */
 public class Main {
         static  Game G1 = new Game("talatro");

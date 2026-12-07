@@ -6,7 +6,7 @@ package terlatro;
 
 /**
  *
- * @author marcu
+ * @author Marcus Podnar
  */
 public class SplashScreen {
 

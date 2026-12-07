@@ -6,7 +6,7 @@ package terlatro;
 
 /**
  *
- * @author marcu
+ * @author Marcus Podnar
  */
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
