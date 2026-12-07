@@ -17,6 +17,7 @@ import terlatro.JokerCard.JokerType;
  *
  * @author dancye
  * @author Paul Bonenfant Jan 2020
+ * @author Jacob Milando Dec 2026
  */
 public class GroupOfCards<T extends Card> {
     //The group of cards, stored in an ArrayList
