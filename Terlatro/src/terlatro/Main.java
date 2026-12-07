@@ -200,7 +200,7 @@ public class Main {
             //i dont love doing one of these but i cant think of a better way --Griffin 
             String selection[];
             while(true){
-                System.out.println("select five of your cards by entering their position seprated by a coma");
+                System.out.println("select five of your cards by entering their position seprated by a comma");
                 selection = scan.nextLine().split("\\s*,\\s*");
                 boolean numGreaterThan8 = false;
                 boolean nonNumInArray = false;
@@ -324,6 +324,11 @@ public class Main {
         System.out.println(first.mid(cards, G1));
         System.out.println(first.bot(cards, G1));
         System.out.println(" "+borderBot);
+        
+        for (int i = 1; i <= cards.getCards().size(); i++) {
+            System.out.print("    " + i + "   ");
+        }
+        System.out.println();
 
         // for(PlayingCard c: cards.getCards()){
         //     System.out.print(c.getName() + ", ");
