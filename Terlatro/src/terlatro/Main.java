@@ -25,7 +25,9 @@ public class Main {
         if (FullscreenLauncher.relaunchIfNeeded(args, Main.class)) {
             return;
         }
-
+        
+        BackgroundMusic.start("balatro.wav"); 
+        
         JokerCard joke = new JokerCard(JokerCard.JokerType.GREEDY_JOKER);
         Jokers.getCards().add(joke);
 
@@ -58,7 +60,7 @@ public class Main {
            "    ..@@@#.    . %@@@@@@@ .  ..@@@@@@@=         ..@@ .       =@=.#@@@@@@@. @@@@..  .:@@@=    .@@@@ .\n" +
            "      ....       ........      .......            ..          .  ........  ....      ...      .... ");
         Game.wait(5);
-                                                                                                      
+        BackgroundMusic.stop();                                                                                              
     }
     public static void shop(){
         JokerCard O1 = JokerCard.createRandomJoker();
