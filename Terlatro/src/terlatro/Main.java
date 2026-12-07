@@ -37,6 +37,7 @@ public class Main {
         }
         
         BackgroundMusic.start("/audio/balatro.wav"); 
+        SplashScreen.showSplash();
         
         JokerCard joke = new JokerCard(JokerCard.JokerType.GREEDY_JOKER);
         Jokers.getCards().add(joke);
