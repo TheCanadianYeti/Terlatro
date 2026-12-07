@@ -260,7 +260,7 @@ public class GroupOfCards<T extends Card> {
             System.out.println("Duo Multiplies the multi by 2");
             System.out.println("Mulit: " + G1.getMult());
         }
-        Clear.screen();
+        //Clear.screen();
         
         //greedy joker
         if(Jokers.getCards().stream()

@@ -38,7 +38,7 @@ public class Main {
             return;
         }
         
-        BackgroundMusic.start("/audio/balatro.wav"); 
+        BackgroundMusic.start("/audio/balatro-fullSize.wav"); 
         SplashScreen.showSplash();
         
         JokerCard joke = new JokerCard(JokerCard.JokerType.GREEDY_JOKER);
@@ -262,6 +262,7 @@ public class Main {
             scan.nextLine();
             if(sel == 1){
                 double score = select.calcHand(select.getCards(), G1, Jokers);
+                //with the joker code clearing the screen this ends up hanging in spase 
                 System.out.println("selection scores: " + score);
                 hands--;
 
@@ -324,8 +325,8 @@ public class Main {
         System.out.println(first.bot(cards, G1));
         System.out.println(" "+borderBot);
 
-        for(PlayingCard c: cards.getCards()){
-            System.out.print(c.getName() + ", ");
-        }
+        // for(PlayingCard c: cards.getCards()){
+        //     System.out.print(c.getName() + ", ");
+        // }
     }
 }
