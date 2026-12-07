@@ -17,8 +17,18 @@ public class Main {
         static Scanner scan = new Scanner(System.in);
         
     public static void main(String[] args) {
-        
+        try {
+            if (System.getProperty("os.name").toLowerCase().contains("win")) {
+                new ProcessBuilder("cmd", "/c", "chcp 65001").inheritIO().start().waitFor();
+            }
+            System.setOut(new java.io.PrintStream(System.out, true, java.nio.charset.StandardCharsets.UTF_8));
+        } catch (Exception e) {
+        // Ignore if not running in an interactive Windows console
+        }
+        Clear.screen();
         /*
+        
+        
         //Refer to the FullscreenLauncher.java file for details. 
         i didnt make it, found it online. - Marcus Podnar
         */

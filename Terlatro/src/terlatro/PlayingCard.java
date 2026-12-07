@@ -125,28 +125,29 @@ public class PlayingCard extends Card {
             return value;
         }
 
-        public String mid(GroupOfCards<PlayingCard> hand, Game G1){
-            String value = ""; //Value to ensure that all of the cards are on the same line
-            for (PlayingCard c : hand.getCards()) {
+public String mid(GroupOfCards<PlayingCard> hand, Game G1) {
+    System.setOut(new java.io.PrintStream(System.out, true, java.nio.charset.StandardCharsets.UTF_8));
+    String value = ""; //Value to ensure that all of the cards are on the same line
+    for (PlayingCard c : hand.getCards()) {
         if (c.getSuit().equals(PlayingCard.Suit.DIAMONDS)) {
-            value +="| D |";
+            value += "| \u2666 |";
             
             // value+="|    /\\   |\n" +
             //        "|    \\/   |";
         } else if (c.getSuit().equals(PlayingCard.Suit.HEARTS)) {
-            value += "| H |";
+            value += "| \u2665 |";
         // value +="| (\\/)\n |" +
         //          "| \\/    |";
         } else if (c.getSuit().equals(PlayingCard.Suit.SPADES)) {
             // value+="|  /\\ |\n"+
             //        "| (\\/) |";
 
-            value +="| S |";
+            value += "| \u2660 |";
         } else if (c.getSuit().equals(PlayingCard.Suit.CLUBS)) {
             //Would be nice but god it's a mess
             //  value+="|   () |\n" +
             //         "| ()|() |";
-            value +="| C |";
+            value += "| \u2663 |";
         }
     }
     return value;
