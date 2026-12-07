@@ -22,8 +22,6 @@ public class GroupOfCards<T extends Card> {
     //The group of cards, stored in an ArrayList
     private ArrayList<T> cards;
     private int size;//the size of the grouping
-    private int handChips;
-    private int handMult;
     private  boolean DEBUG = true;
     //i think you coud do this with generics so that we could type cast the 
     //arraylist to one of cards children  children but i dont know how 
@@ -79,14 +77,6 @@ public class GroupOfCards<T extends Card> {
 
     public String calcCombo(ArrayList<PlayingCard> playedHand, Game G1){
         playedHand.sort(Comparator.comparing(PlayingCard::getRank));
-//      String cardType = Card.SUIT;
-//      String cardRank = Card.Rank;
-
-//        int n;
-//        for(n = 0; cardCount <=5; n++){
-//          playedHand.get(n).getRank();
-//        }
-        
         
         boolean pair= false;
         boolean twoPair = false;

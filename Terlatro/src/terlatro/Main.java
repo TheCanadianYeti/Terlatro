@@ -213,6 +213,7 @@ public class Main {
 
                 wait(3);
                 
+                //this code does the score transfer anmation 
                 while (score > 0) {
                     score--;
                     G1.setScore(G1.getScore() + 1);
