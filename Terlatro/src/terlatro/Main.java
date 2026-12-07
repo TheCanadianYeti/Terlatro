@@ -90,11 +90,14 @@ public class Main {
             int sel = scan.nextInt();
             scan.nextLine();
             if(sel == 1){
-                if(G1.getMoney() >= O1.getCost()){
+                if(o1 && G1.getMoney() >= O1.getCost()){
                     System.out.println("you got " + O1.getName());
                     Jokers.getCards().add(O1);
                     G1.setMoney(G1.getMoney() - O1.getCost());
                     o1 = false;
+                }
+                else if(!o1){
+                    System.out.println("that card is already sold");
                 }
                 else{
                     System.out.println("you dont have enough money for that ");
@@ -102,10 +105,14 @@ public class Main {
                 Game.wait(2);
             }
             else if(sel == 2){
-                if(G1.getMoney() >= O2.getCost()){
+                if(o2 && G1.getMoney() >= O2.getCost()){
                     System.out.println("you got " + O2.getName());
                     Jokers.getCards().add(O2);
+                    G1.setMoney(G1.getMoney() - O2.getCost());
                     o2 = false;
+                }
+                else if(!o2){
+                    System.out.println("that card is already sold");
                 }
                 else{
                     System.out.println("you dont have enough money for that ");
@@ -113,10 +120,14 @@ public class Main {
                 Game.wait(2);
             }
             else if(sel == 3){
-                if(G1.getMoney() >= O3.getCost()){
+                if(o3 && G1.getMoney() >= O3.getCost()){
                     System.out.println("you got " + O3.getName());
                     Jokers.getCards().add(O3);
+                    G1.setMoney(G1.getMoney() - O3.getCost());
                     o3 = false;
+                }
+                else if(!o3){
+                    System.out.println("that card is already sold");
                 }
                 else{
                     System.out.println("you dont have enough money for that ");
@@ -134,6 +145,7 @@ public class Main {
     public static void gameScreen(Blind blind){
         int hands = 4;
         int discards = 4;  
+        CardDeck = GroupOfCards.standardDeck();
         CardDeck.shuffle();
         GroupOfCards<PlayingCard> Hand = new GroupOfCards<PlayingCard>(8);
         
@@ -160,18 +172,7 @@ public class Main {
             System.out.println("");
             
             System.out.println("Hand:");
-            //Visual indicator for top of cards
-            System.out.println("---- ---- ---- ---- ---- ---- ---- ----");
-            for(int n =0;n < 1; n++){
-            for(PlayingCard h: Hand.getCards()){
-                System.out.println(h.top(Hand, G1));
-                System.out.println(h.mid(Hand, G1));
-                System.out.println(h.bot(Hand, G1));
-                System.out.print(h.getName() + ", ");
-            }
-        }
-            //visual indicator for bot of cards
-            System.out.println("\n---- ---- ---- ---- ---- ---- ---- ----");
+            displayCards(Hand);
 
             System.out.println("\n------------------");
             //i dont love doing one of these but i cant think of a better way --Griffin 
@@ -185,7 +186,7 @@ public class Main {
                 try {
                     String last = "-1"; 
                     for(String s: selection){
-                        if(Integer.parseInt(s) > 8)
+                        if(Integer.parseInt(s) > Hand.getCards().size() || Integer.parseInt(s) <= 0)
                             numGreaterThan8 = true;
                         else if(Integer.parseInt(s) == Integer.parseInt(last))
                             dupNum = true;
@@ -210,9 +211,8 @@ public class Main {
             System.out.println("\nyou selected:");
             for(int i = 0; i < selection.length; i++){
                 select.getCards().add(Hand.getCards().get( Integer.parseInt(selection[i]) - 1));
-                System.out.println(select.getCards().get(i).getName() + ", ");
-                
             }
+            displayCards(select);
             Hand.getCards().removeAll(select.getCards());
             System.out.println("\nthis combo is " + select.calcCombo(select.getCards(), G1));
             System.out.println("Chips: " + G1.getChips());
@@ -286,5 +286,21 @@ public class Main {
             BackgroundMusic.stop(); 
             System.exit(0);
         }
+    }
+
+    public static void displayCards(GroupOfCards<PlayingCard> cards){
+        if(cards.getCards().isEmpty()){
+            return;
+        }
+        String border = "---- ".repeat(cards.getCards().size()).trim();
+        System.out.println(border);
+        PlayingCard first = cards.getCards().get(0);
+        System.out.println(first.top(cards, G1));
+        System.out.println(first.mid(cards, G1));
+        System.out.println(first.bot(cards, G1));
+        for(PlayingCard c: cards.getCards()){
+            System.out.print(c.getName() + ", ");
+        }
+        System.out.println("\n" + border);
     }
 }
