@@ -56,7 +56,10 @@ public class GroupOfCards<T extends Card> {
     public void setSize(int size) {
         this.size = size;
     }
-    //
+    /**
+     * @author Griffin
+     * @returns a standerd 53 card deck
+     */
     public static GroupOfCards<PlayingCard> standardDeck(){
         GroupOfCards<PlayingCard> deck = new GroupOfCards<PlayingCard>(52);
         for(PlayingCard.Rank r: PlayingCard.Rank.values()){
@@ -66,6 +69,12 @@ public class GroupOfCards<T extends Card> {
         }
         return deck;
     }
+    /**
+     * @author Griffin
+     * 
+     * @param num the amount of cards to be drawn
+     * @returns an num amout of card from the cards aray
+     */
     public ArrayList<T> drawHand(int num){
         ArrayList<T> d = new ArrayList<T>();
         for(int i = 0; i < num && !cards.isEmpty(); i++){
@@ -74,6 +83,14 @@ public class GroupOfCards<T extends Card> {
         return d;
     }
 
+    /**
+     * @author Jacob
+     * @Debuger Griffin
+     * 
+     * @param playedHand the players selected hand
+     * @param G1 the global game used set the Chips and multi
+     * @returns the name of the combo 
+     */
 
     public String calcCombo(ArrayList<PlayingCard> playedHand, Game G1){
         playedHand.sort(Comparator.comparing(PlayingCard::getRank));
@@ -208,7 +225,15 @@ public class GroupOfCards<T extends Card> {
     
     }//calcCombo
 
-
+    /**
+     * @author Jacob
+     * @Debuger Griffin
+     * 
+     * @param playedHand passes in the players selected cards 
+     * @param G1 the global game state used update the chips and the multi
+     * @param Jokers only here to be passed to calcJoker
+     * @returns the score of the hand
+     */
     public int calcHand(ArrayList<PlayingCard> playedHand, Game G1, GroupOfCards<JokerCard> Jokers){
         //Adding all values in hand to calculate default sum of default chips
         int sum = 0;

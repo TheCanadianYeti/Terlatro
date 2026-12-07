@@ -77,8 +77,13 @@ public class PlayingCard extends Card {
         PlayingCard other = (PlayingCard) obj;
         return chips == other.chips && suit == other.suit && rank == other.rank;
     }
-    //Top of card
-    public String top(GroupOfCards<PlayingCard> hand, Game G1){
+    /**
+     * @author Jacob
+     * 
+     * @param hand the players slected cards to play
+     * @returns the Top of a card
+     */
+    public String top(GroupOfCards<PlayingCard> hand){
         String value = "";
         for(int n = 0;n <= hand.getCards().size() -1; n++){
             if(hand.getCards().get(n).getRank().ordinal() == 0){
@@ -124,36 +129,35 @@ public class PlayingCard extends Card {
             }
             return value;
         }
-
-public String mid(GroupOfCards<PlayingCard> hand, Game G1) {
-    System.setOut(new java.io.PrintStream(System.out, true, java.nio.charset.StandardCharsets.UTF_8));
-    String value = ""; //Value to ensure that all of the cards are on the same line
-    for (PlayingCard c : hand.getCards()) {
-        if (c.getSuit().equals(PlayingCard.Suit.DIAMONDS)) {
-            value += " ║  \u2666  ║";
-            
-            // value+=" ║    /\\   ║\n" +
-            //        " ║    \\/   ║";
-        } else if (c.getSuit().equals(PlayingCard.Suit.HEARTS)) {
-            value += " ║  \u2665  ║";
-        // value +=" ║ (\\/)\n ║" +
-        //          " ║ \\/    ║";
-        } else if (c.getSuit().equals(PlayingCard.Suit.SPADES)) {
-            // value+=" ║  /\\ ║\n"+
-            //        " ║ (\\/) ║";
-
-            value += " ║  \u2660  ║";
-        } else if (c.getSuit().equals(PlayingCard.Suit.CLUBS)) {
-            //Would be nice but god it's a mess
-            //  value+=" ║   () ║\n" +
-            //         " ║ ()║() ║";
-            value += " ║  \u2663  ║";
+    /**
+     * @author Jacob
+     * 
+     * @param hand the players selected cards to play
+     * @returns the middle of the card
+     */
+    public String mid(GroupOfCards<PlayingCard> hand) {
+        System.setOut(new java.io.PrintStream(System.out, true, java.nio.charset.StandardCharsets.UTF_8));
+        String value = ""; //Value to ensure that all of the cards are on the same line
+        for (PlayingCard c : hand.getCards()) {
+            if (c.getSuit().equals(PlayingCard.Suit.DIAMONDS)) {
+                value += " ║  \u2666  ║";
+            } else if (c.getSuit().equals(PlayingCard.Suit.HEARTS)) {
+                value += " ║  \u2665  ║";
+            } else if (c.getSuit().equals(PlayingCard.Suit.SPADES)) {
+                value += " ║  \u2660  ║";
+            } else if (c.getSuit().equals(PlayingCard.Suit.CLUBS)) {
+                value += " ║  \u2663  ║";
+            }
         }
+        return value;
     }
-    return value;
-}
-    
-    public String bot(GroupOfCards<PlayingCard> hand, Game G1){
+    /**
+     * @author Jacob
+     * 
+     * @param hand the players selected cards to play
+     * @returns the Bottem of the card
+     */
+    public String bot(GroupOfCards<PlayingCard> hand){
         String value = "";
         for(int n = 0;n <= hand.getCards().size() -1; n++){
             if(hand.getCards().get(n).getRank().ordinal() == 0){

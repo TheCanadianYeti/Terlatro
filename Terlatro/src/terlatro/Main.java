@@ -75,6 +75,9 @@ public class Main {
         Game.wait(5);
         BackgroundMusic.stop();                                                                                              
     }
+    /**
+     * @author Griffin
+     */
     public static void shop(){
         JokerCard O1 = JokerCard.createRandomJoker();
         JokerCard O2 = JokerCard.createRandomJoker();
@@ -86,6 +89,16 @@ public class Main {
         while (true) {
             System.out.println("Money: " + G1.getMoney());
             System.out.println("");
+
+            //this is repeate code but i am not making a method for it
+            System.out.println("Jokers: ");
+            if(Jokers.getCards().isEmpty())
+                System.out.println("no Jokers");
+            else{
+                for(Card j: Jokers.getCards()){
+                    System.out.print(j.getName()+ "; " + j.getDescription());
+                }
+            }
 
             if(o1)
                 System.out.println(O1.toString());
@@ -161,7 +174,10 @@ public class Main {
             Clear.screen();
         }
     }
-
+    /**
+     * @author Griffin
+     * @param blind selects the blind that the player
+     */
     public static void gameScreen(Blind blind){
         int hands = 4;
         int discards = 4;  
@@ -172,7 +188,7 @@ public class Main {
         Hand.getCards().addAll(CardDeck.drawHand(8));
         Hand.getCards().sort(Comparator.comparing(PlayingCard::getRank));
         
-        while(G1.getScore() < blind.getTargetScore() && hands > 0 && !Hand.getCards().isEmpty()){
+        while(G1.getScore() < blind.getTargetScore() && hands > 0){
             System.out.println("Score: " + G1.getScore());
             System.out.println(blind.getName() + " " + blind.getTargetScore());
             if(blind.getType() == BlindType.BOSS)
@@ -320,13 +336,15 @@ public class Main {
         String borderBot = "╚═════╝ ".repeat(cards.getCards().size()).trim();
         PlayingCard first = cards.getCards().get(0);
         System.out.println(" " +borderTop);
-        System.out.println(first.top(cards, G1));
-        System.out.println(first.mid(cards, G1));
-        System.out.println(first.bot(cards, G1));
+        System.out.println(first.top(cards));
+        System.out.println(first.mid(cards));
+        System.out.println(first.bot(cards));
         System.out.println(" "+borderBot);
-
+        
+        // int i = 1;
         // for(PlayingCard c: cards.getCards()){
-        //     System.out.print(c.getName() + ", ");
+        //     System.out.print(i + "." + c.getName() + ", ");
+        //     i++;
         // }
     }
 }
