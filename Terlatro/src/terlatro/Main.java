@@ -283,6 +283,7 @@ public class Main {
         else{
             System.out.println("you lose");
             Game.wait(2);
+            BackgroundMusic.stop(); 
             System.exit(0);
         }
     }
