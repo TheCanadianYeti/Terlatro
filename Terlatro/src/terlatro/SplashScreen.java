@@ -95,13 +95,14 @@ public class SplashScreen {
         Clear.screen();
         System.out.print("\033[?25l");
 
-        for (String line : joker) {
+        /*for (String line : joker) {
             System.out.println(line);
         }
+        */
         for (String line : banner) {
             System.out.println(line);
         }
-
+        
         try {
             Thread.sleep(2500);
         } catch (InterruptedException e) {
