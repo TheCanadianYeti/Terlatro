@@ -26,7 +26,7 @@ public class Main {
             return;
         }
         
-        BackgroundMusic.start("balatro.wav"); 
+        BackgroundMusic.start("/audio/balatro.wav"); 
         
         JokerCard joke = new JokerCard(JokerCard.JokerType.GREEDY_JOKER);
         Jokers.getCards().add(joke);
