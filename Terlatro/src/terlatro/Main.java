@@ -290,12 +290,14 @@ public class Main {
                     G1.setScore(G1.getScore() + 1);
                     System.out.println("Total: " + G1.getScore());
                     System.out.println("Score: " + score);
-                    if(score % 100 == 0)
-                        Game.wait(0.8);
-                    else if(score % 1000 == 0)
+                    if(score % 10 == 0)
                         Game.wait(0.5);
+                    else if(score % 100 == 0)
+                        Game.wait(0.25);
+                    else if(score % 1000 == 0)
+                        Game.wait(0.025);
                     else
-                        Game.wait(0.1);
+                        Game.wait(0.0025);
                     Clear.screen();
                 }
             }
