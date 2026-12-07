@@ -1,34 +1,39 @@
 # Terlatro
 
-> **Status:** Work in Progress (WIP) — Active development
+> **Status:** Work in Progress (WIP) — Active Development
 
-A terminal-based poker roguelike engine built in Java, inspired by Balatro. Play classic hands, trigger dynamic Joker synergies, and scale chip and mult scoring against escalating blinds directly in your command line.
-
----
-
-## Overview
-
-Terlatro brings roguelike deckbuilding mechanics into a lightweight, zero-dependency Java CLI application. Players evaluate poker hands, exploit multiplier-stacking mechanics, manage shop economies, and purchase vouchers to survive consecutive rounds with increasing score thresholds.
+A terminal-based poker roguelike inspired by *Balatro*, built in Java with zero external dependencies. Play poker hands to beat escalating Blind score targets, earn money, and buy Jokers in the shop between rounds.
 
 ---
 
-## Key Features
+## Features
 
-- **Poker Hand Evaluation:** Evaluates standard hands (Pairs, Flushes, Full Houses, Straights) with dynamic base chip and multiplier scaling.
-- **Synergy & Joker Engine:** Implements custom Joker cards that modify scoring equations, trigger conditional chips, and amplify multipliers during hand calculation.
-- **In-Game Economy & Shop:** Spend earned prize money between rounds on booster packs, card enhancements, and voucher effects.
-- **ANSI Terminal Interface:** Rendered with ANSI escape codes for stylized card suits, colors, and game status indicators.
-- **Zero External Dependencies:** Built strictly using the Java Standard Library.
+- **Standard 52-Card Deck & Hand Management:** Draw an 8-card hand, select up to 5 cards to play or discard, and automatically draw replacements.
+- **Poker Hand Evaluation & Scoring:** Evaluates High Card, Pair, Two-Pair, Three of a Kind, Straight, Flush, and Full House using `Chips × Mult` scoring.
+- **Blinds & Boss Blinds:** Escalating score thresholds across Small Blind, Big Blind, and Boss Blind (`The Club`, `The Flint`, `The Ox`, `The Window`, and `Violet Vessel` models implemented).
+- **Joker Shop:** Earn cash from clearing Blinds and remaining hands, then spend it in the between-round shop on randomized Jokers (`Joker`, `Greedy Joker`, `Lusty Joker`, `Wrathful Joker`, `Gluttonous Joker`, `Half Joker`, `Banner`, and `The Duo`).
+- **Terminal Launcher & Screen Control:** Includes cross-platform screen clearing (`Clear`) and automatic fullscreen terminal relaunching (`FullscreenLauncher`).
+- **Zero External Dependencies:** Built strictly with the Java Standard Library.
 
 ---
 
-## System Architecture
+## Project Structure
 
-The game utilizes core object-oriented principles to decouple the game loop, deck state, and scoring logic:
-- `Deck` & `GroupOfCards`: Manages card generation, shuffling, hand draws, and discard piles.
-- `HandEvaluator`: Inspects rank frequencies and suit distributions to determine the highest valid poker combination.
-- `ScoreEngine`: Computes scoring curves: Final Score = Base Chips × Mult.
-- `Joker`: Abstract base class enabling polymorphically evaluated triggers and persistent board effects.
+All source files live in `src/terlatro/`:
+
+| Class | Responsibility |
+| :--- | :--- |
+| `Main` | Entry point, round loop (`gameScreen`), and Joker `shop` |
+| `Game` | Tracks current run state (`score`, `chips`, `mult`, `money`) |
+| `Card` | Abstract base class for all cards (name, description, cost, sell value) |
+| `PlayingCard` | Standard playing cards with `Suit`, `Rank`, and chip values |
+| `JokerCard` | Joker cards with `Rarity` tiers and preset `JokerType` stats |
+| `GroupOfCards<T>` | Generic card container, deck builder, hand drawing, combo detection, and scoring |
+| `Blind` | Small, Big, and Boss Blind definitions with Ante-based target scaling |
+| `BossBlind` | Boss Blind types and modifier logic (`THE_CLUB`, `THE_FLINT`, `THE_OX`, `THE_WINDOW`, `VIOLET_VESSEL`) |
+| `Player` | Abstract base class for player representation |
+| `Clear` | Cross-platform console clearing utility |
+| `FullscreenLauncher` | Relaunches the CLI in fullscreen/maximized mode on Windows, macOS, and Linux |
 
 ---
 
@@ -41,21 +46,29 @@ The game utilizes core object-oriented principles to decouple the game loop, dec
 ### Build & Run
 
 Compile the source files:
+
 ```bash
-javac -d bin \$(find src -name "*.java")
+javac -d bin src/terlatro/*.java
 ```
 
 Run the game:
+
 ```bash
-java -cp bin ca.sheridancollege.project.Main
+java -cp bin terlatro.Main
 ```
+
+To run in your current terminal without opening a new fullscreen window, pass `--no-fullscreen`:
+
+```bash
+java -cp bin terlatro.Main --no-fullscreen
+```
+
+*(Note: You can also open and run the project directly in Apache NetBeans using the included `build.xml` / `nbproject` configuration.)*
 
 ---
 
 ## Authors
 
-<a href="https://marcus.podnar.ca" target="_blank" rel="noopener noreferrer">Marcus Podnar</a> | <a href="https://github.com/TheCanadianYeti" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://www.linkedin.com/in/marcus-podnar-582187260/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-
-<a href="https://github.com/Puffmi" target="_blank" rel="noopener noreferrer">Jacob Milando</a>
-
-<a href="https://github.com/Dark-Thorn" target="_blank" rel="noopener noreferrer">Griffin Tattongeyer</a>
+- [Marcus Podnar](https://marcus.podnar.ca) | [GitHub](https://github.com/TheCanadianYeti) | [LinkedIn](https://www.linkedin.com/in/marcus-podnar-582187260/)
+- [Jacob Milando](https://github.com/Puffmi)
+- [Griffin Tattongeyer](https://github.com/Dark-Thorn)
