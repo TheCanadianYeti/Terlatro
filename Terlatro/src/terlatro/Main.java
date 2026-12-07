@@ -39,7 +39,26 @@ public class Main {
         shop();
         gameScreen(BossBlind);
         shop();
-        
+
+        //you win      
+        System.out.println("" +                                                                                       
+           "  ....    ....   ........    .. .    ...          ....      ...  ........  ....      ...      ....  \n" +
+           " . @@@@   -@@@= . %@@@@@@@ . .@@@%   =@@@-.       .@@@@ .  .-@@@= #@@@@@@@. @@@@     :@@@=     @@@@.\n" +
+           "@@:::-@@@%:::#@@@=:::::::@@@@:::-@@@#:::%@:     @@::::@@ :@%:::#@=:::::::@@::::@@ :@%:::#@- %@-:::@@\n" +
+           "@@::::@@@%:-:#@=:::====::::@@:::-@@@#:::%@:     @@::::@@ :@%:::#@*=-:::==@@::::@@ :@%:::#@- %@-:::@@\n" +
+           "@@:::-@@@%:::#@=:::****::::@@:::-@@@#:::%@:     @@::::@@ :@%:::#@#*-:::**@@::::::@@@%:::#@- %@-:::@@\n" +
+           "@@:::-@@@%:-:#@=:::@@@@::::@@:::-@@@#:::%@:     @@::::@@@@@%:::#@@@=-::@@@@:::::::-@%:::#@- %@-:::@@\n" +
+           "@@==:::::-:-=%@=:::@@@@::::@@:::-@@@#:::%@:     @@::::@@:=@%:::#@@@=:::@@@@:::-==:::--::#@- %@-:::@@\n" +
+           "@@**==:::-=+*%@=:::@@@@::::@@:::-@@@#:::%@:     @@:::::-:::-:::#@@@=:::@@@@::::**==:::::#@- %@-:::@@\n" +
+           "  @@**-::-*#@@@=:::@@@@::::@@:::-@@@#:::%@:     @@::::::==:::::#@@@=:::@@@@::::@@**==:::#@- %@-:::@@\n" +
+           "    @@:::=@* *@=-:-@@@@::::@@:-:-@@@#-::%@:     @@::::==**==:::#@@@=:::@@@@::::@@@@*+:::#@- %@-:::@@\n" +
+           "    @@:::=@* *@*=-::::-::==@@==:::::-:==%@:     @@::==**@@**==:#@=-:::::-@@::::@@ :@%:::#@- %@@@@@@@\n" +
+           "    @@===*@* *@#*========**@@**=======**%@:     @@==**@@ :@@**=%@*=======@@====@@ :@%===%@- %@====@@\n" +
+           "    @@***#@*   #@********@@  @@*******%@-       @@**@@     -@%*%@#*******@@****@@ :@@***%@- %@****@@\n" +
+           "    ..@@@#.    . %@@@@@@@ .  ..@@@@@@@=         ..@@ .       =@=.#@@@@@@@. @@@@..  .:@@@=    .@@@@ .\n" +
+           "      ....       ........      .......            ..          .  ........  ....      ...      .... ");
+        Game.wait(5);
+                                                                                                      
     }
     public static void shop(){
         JokerCard O1 = JokerCard.createRandomJoker();
@@ -78,7 +97,7 @@ public class Main {
                 else{
                     System.out.println("you dont have enough money for that ");
                 }
-                wait(2);
+                Game.wait(2);
             }
             else if(sel == 2){
                 if(G1.getMoney() >= O2.getCost()){
@@ -89,7 +108,7 @@ public class Main {
                 else{
                     System.out.println("you dont have enough money for that ");
                 }
-                wait(2);
+                Game.wait(2);
             }
             else if(sel == 3){
                 if(G1.getMoney() >= O3.getCost()){
@@ -100,7 +119,7 @@ public class Main {
                 else{
                     System.out.println("you dont have enough money for that ");
                 }
-                wait(2);
+                Game.wait(2);
             }
             else if(sel == 4 ){
                 Clear.screen();
@@ -211,7 +230,7 @@ public class Main {
                 System.out.println("selection scores: " + score);
                 hands--;
 
-                wait(3);
+                Game.wait(3);
                 
                 //this code does the score transfer anmation 
                 while (score > 0) {
@@ -220,11 +239,11 @@ public class Main {
                     System.out.println("Total: " + G1.getScore());
                     System.out.println("Score: " + score);
                     if(score % 100 == 0)
-                        wait(0.8);
+                        Game.wait(0.8);
                     else if(score % 1000 == 0)
-                        wait(0.5);
+                        Game.wait(0.5);
                     else
-                        wait(0.1);
+                        Game.wait(0.1);
                     Clear.screen();
                 }
             }
@@ -251,24 +270,8 @@ public class Main {
         }
         else{
             System.out.println("you lose");
-            wait(2);
+            Game.wait(2);
             System.exit(0);
-        }
-    }
-    public static void wait(int sec){
-        try {
-            TimeUnit.SECONDS.sleep(sec); 
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
-    }
-    public static void wait(double sec){
-        try {
-
-            long milsec = (long) (sec * 100);
-            Thread.sleep(milsec);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
         }
     }
 }

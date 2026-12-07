@@ -6,6 +6,7 @@
 package terlatro;
 
 import java.util.ArrayList;
+import java.util.concurrent.TimeUnit;
 
 /**
  * The class that models your game. You should create a more specific child of this class and instantiate the methods
@@ -77,6 +78,22 @@ public class Game {
         this.players = players;
     }
 
+    public static void wait(int sec){
+        try {
+            TimeUnit.SECONDS.sleep(sec); 
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+    public static void wait(double sec){
+        try {
+
+            long milsec = (long) (sec * 100);
+            Thread.sleep(milsec);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
     /**
      * Play the game. This might be one method or many method calls depending on your game.
      */

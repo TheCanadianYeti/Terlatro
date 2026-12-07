@@ -22,7 +22,7 @@ public class GroupOfCards<T extends Card> {
     //The group of cards, stored in an ArrayList
     private ArrayList<T> cards;
     private int size;//the size of the grouping
-    private  boolean DEBUG = true;
+    private  boolean DEBUG = false;
     //i think you coud do this with generics so that we could type cast the 
     //arraylist to one of cards children  children but i dont know how 
     public GroupOfCards(int size) {
@@ -228,7 +228,7 @@ public class GroupOfCards<T extends Card> {
         return sum;
         }//calcHand
 
-    // //the card values and the jokers 
+        //the card values and the jokers 
         public void calcJoker(ArrayList<PlayingCard> playedHand, Game G1, GroupOfCards<JokerCard> Jokers){
 
         //joker
@@ -237,47 +237,17 @@ public class GroupOfCards<T extends Card> {
             if(DEBUG)
                 System.out.println("JOKER is played");
             G1.setMult(G1.getMult() + 4);
-        }
-        
-        //greedy joker
-        if(Jokers.getCards().stream()
-            .anyMatch(JokerCard -> JokerCard.getJokerType() == JokerType.GREEDY_JOKER)){
-            for(PlayingCard c: playedHand){
-                if(c.getSuit().equals(PlayingCard.Suit.DIAMONDS))
-                    G1.setMult(G1.getMult() + 3);
-                }
-        }
-        
-        //Lusty Joker
-        if(Jokers.getCards().stream()
-            .anyMatch(JokerCard -> JokerCard.getJokerType() == JokerType.LUSTY_JOKER)){
-            for(PlayingCard c: playedHand){
-                if(c.getSuit().equals(PlayingCard.Suit.HEARTS))
-                G1.setMult(G1.getMult() + 3);
-            }
-        }
-        //Gluttonous Joker
-        if(Jokers.getCards().stream()
-            .anyMatch(JokerCard -> JokerCard.getJokerType() == JokerType.GLUTTONOUS_JOKER)){
-            for(PlayingCard c: playedHand){
-                if(c.getRank().equals(PlayingCard.Suit.CLUBS))
-                    G1.setMult(G1.getMult() + 3);
-                }
-            }
-        
-        //Wrathful Joker
-        if(Jokers.getCards().stream()
-            .anyMatch(JokerCard -> JokerCard.getJokerType() == JokerType.WRATHFUL_JOKER)){
-            for(PlayingCard c: playedHand){
-                if(c.getSuit().equals(PlayingCard.Suit.SPADES))
-                    G1.setMult(G1.getMult() + 3);
-            }
-        }
 
+            System.out.println("Joker adds 4 to the multi");
+            System.out.println("Mulit: " + G1.getMult());
+        }
+        
         //Half Joker
         if(playedHand.size() < 3 && Jokers.getCards().stream()
             .anyMatch(JokerCard -> JokerCard.getJokerType() == JokerType.HALF_JOKER)){
             G1.setMult(G1.getMult() + 20);
+            System.out.println("Half Joker adds 20 to the multi");
+            System.out.println("Mulit: " + G1.getMult());
         }
         //The Duo
         if (Jokers.getCards().stream()
@@ -287,7 +257,72 @@ public class GroupOfCards<T extends Card> {
                     G1.setMult(G1.getMult() * 2);
                 }
             }
+            System.out.println("Duo Multiplies the multi by 2");
+            System.out.println("Mulit: " + G1.getMult());
         }
+        Clear.screen();
+        
+        //greedy joker
+        if(Jokers.getCards().stream()
+            .anyMatch(JokerCard -> JokerCard.getJokerType() == JokerType.GREEDY_JOKER)){
+            for(PlayingCard c: playedHand){
+                if(c.getSuit().equals(PlayingCard.Suit.DIAMONDS)){
+                    if(DEBUG)
+                        System.out.println("GREEDY_JOKER");
+                    G1.setMult(G1.getMult() + 3);
+                    System.out.println(c.getName() +  " Adds 3 to the multi");
+                    System.out.println("Mulit: " + G1.getMult());
+                    Game.wait(1);
+                }
+            }
+        }
+        
+        //Lusty Joker
+        if(Jokers.getCards().stream()
+            .anyMatch(JokerCard -> JokerCard.getJokerType() == JokerType.LUSTY_JOKER)){
+            for(PlayingCard c: playedHand){
+                if(c.getSuit().equals(PlayingCard.Suit.HEARTS)){
+                    if(DEBUG)
+                        System.out.println("LUSTY_JOKER");
+                    G1.setMult(G1.getMult() + 3);
+                    System.out.println(c.getName() +  " Adds 3 to the multi");
+                    System.out.println("Mulit: " + G1.getMult());
+                    Game.wait(1);
+                    //12 AM code
+                    //Main.wait(2);
+                }
+            }
+        }
+        //Gluttonous Joker
+        if(Jokers.getCards().stream()
+            .anyMatch(JokerCard -> JokerCard.getJokerType() == JokerType.GLUTTONOUS_JOKER)){
+            for(PlayingCard c: playedHand){
+                if(c.getSuit().equals(PlayingCard.Suit.CLUBS)){
+                    if(DEBUG)
+                        System.out.println("GLUTTONOUS_JOKER");
+                    G1.setMult(G1.getMult() + 3);
+                    System.out.println(c.getName() +  " Adds 3 to the multi");
+                    System.out.println("Mulit: " + G1.getMult());
+                    Game.wait(1);
+                }
+                }
+            }
+        
+        //Wrathful Joker
+        if(Jokers.getCards().stream()
+            .anyMatch(JokerCard -> JokerCard.getJokerType() == JokerType.WRATHFUL_JOKER)){
+            for(PlayingCard c: playedHand){
+                if(c.getSuit().equals(PlayingCard.Suit.SPADES)){
+                    if(DEBUG)
+                        System.out.println("WRATHFUL_JOKER");
+                    G1.setMult(G1.getMult() + 3);
+                    System.out.println(c.getName() +  " Adds 3 to the multi");
+                    System.out.println("Mulit: " + G1.getMult());
+                    Game.wait(1);
+                }
+            }
+        }
+
     }
     @Override
     public String toString(){
