@@ -70,5 +70,7 @@ java -cp bin terlatro.Main --no-fullscreen
 ## Authors
 
 [Marcus Podnar](https://marcus.podnar.ca) | [GitHub](https://github.com/TheCanadianYeti) | [LinkedIn](https://www.linkedin.com/in/marcus-podnar-582187260/)
+
 [Jacob Milando](https://github.com/Puffmi)
+
 [Griffin Tattongeyer](https://github.com/Dark-Thorn)
