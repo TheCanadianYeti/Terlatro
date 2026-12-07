@@ -108,8 +108,8 @@ public class SplashScreen {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         } finally {
-            System.out.print("\033[?25h");
-            System.out.flush();
+            //System.out.print("\033[?25h");
+            //System.out.flush();
             Clear.screen();
         }
     }

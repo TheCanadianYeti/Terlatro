@@ -341,7 +341,11 @@ public class Main {
         System.out.println(first.bot(cards));
         System.out.println(" "+borderBot);
         
-        // int i = 1;
+        for (int i = 1; i <= cards.getCards().size(); i++) {
+            System.out.print("    " + i + "   ");
+        }
+        System.out.println();
+        //int i = 1;
         // for(PlayingCard c: cards.getCards()){
         //     System.out.print(i + "." + c.getName() + ", ");
         //     i++;
