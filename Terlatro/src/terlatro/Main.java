@@ -6,9 +6,11 @@ package terlatro;
 import java.util.Comparator;
 import java.util.Scanner;
 import java.util.concurrent.TimeUnit;
+
+import terlatro.Blind.BlindType;
 /**
  *
- * @author Marcus
+ * @author Marcus Podnar
  */
 public class Main {
         static  Game G1 = new Game("talatro");
@@ -30,7 +32,7 @@ public class Main {
         
         
         //Refer to the FullscreenLauncher.java file for details. 
-        i didnt make it, found it online. - Marcus Podnar
+        i didnt make it, found it online and got permission from the prof to use it. - Marcus Podnar
         */
         if (FullscreenLauncher.relaunchIfNeeded(args, Main.class)) {
             return;
@@ -98,8 +100,15 @@ public class Main {
             else
                 System.out.println("Card 3, Sold");
             System.out.println("Select a Joker that you have the money for(1-3) or 4 to exit");
-            int sel = scan.nextInt();
-            scan.nextLine();
+            int sel;
+            try {
+                sel = Integer.parseInt(scan.nextLine());
+            } catch (Exception e) {
+                System.out.println("invalid input, enter a number");
+                Game.wait(2);
+                Clear.screen();
+                continue;
+            }
             if(sel == 1){
                 if(o1 && G1.getMoney() >= O1.getCost()){
                     System.out.println("you got " + O1.getName());
@@ -163,9 +172,11 @@ public class Main {
         Hand.getCards().addAll(CardDeck.drawHand(8));
         Hand.getCards().sort(Comparator.comparing(PlayingCard::getRank));
         
-        while(G1.getScore() < blind.getTargetScore() && hands > 0){
+        while(G1.getScore() < blind.getTargetScore() && hands > 0 && !Hand.getCards().isEmpty()){
             System.out.println("Score: " + G1.getScore());
             System.out.println(blind.getName() + " " + blind.getTargetScore());
+            if(blind.getType() == BlindType.BOSS)
+                System.out.println(blind.getDescription());
             System.out.println("");
             
             System.out.println("Jokers: ");
@@ -235,14 +246,15 @@ public class Main {
             while (con) {
                 try {
                     sel = scan.nextInt();
-                    if(sel > 3)
-                        System.out.println("invalid input, enter a number less then 4");
+                    if(sel < 1 || sel > 3)
+                        System.out.println("invalid input, enter a number between 1 and 3");
                     else if(sel == 2 && discards == 0)
                         System.out.println("out of discards, do somthing else");
                     else
                         con = false;
                 } catch (Exception e) {
                     System.out.println("invalid input, enter a number");
+                    scan.nextLine();
                 } 
             }
 
@@ -250,6 +262,7 @@ public class Main {
             scan.nextLine();
             if(sel == 1){
                 double score = select.calcHand(select.getCards(), G1, Jokers);
+                //with the joker code clearing the screen this ends up hanging in spase 
                 System.out.println("selection scores: " + score);
                 hands--;
 
@@ -306,14 +319,14 @@ public class Main {
         String borderTop = "╔═════╗ ".repeat(cards.getCards().size()).trim();
         String borderBot = "╚═════╝ ".repeat(cards.getCards().size()).trim();
         PlayingCard first = cards.getCards().get(0);
-        System.out.print(" " +borderTop);
+        System.out.println(" " +borderTop);
         System.out.println(first.top(cards, G1));
         System.out.println(first.mid(cards, G1));
         System.out.println(first.bot(cards, G1));
         System.out.println(" "+borderBot);
 
-        for(PlayingCard c: cards.getCards()){
-            System.out.print(c.getName() + ", ");
-        }
+        // for(PlayingCard c: cards.getCards()){
+        //     System.out.print(c.getName() + ", ");
+        // }
     }
 }

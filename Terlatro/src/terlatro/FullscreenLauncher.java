@@ -16,7 +16,7 @@ import java.util.List;
  * @author Marcus Podnar
  * Note: I HAVE NO CLUE HOW THIS CODE WORKS IN THIS CLASS. I DIDNT MAKE IT.
  * FOUND IT ONLINE! NOT CLAIMING IT AS MY OWN OR THAT I MADE IT.
- * NO PLAGIARISM HAPPENDED HERE! - Marcus Podnar
+ * NO PLAGIARISM HAPPENDED HERE! BTW, the prof gave permission to use this code! - Marcus Podnar
  */
 public class FullscreenLauncher {
 

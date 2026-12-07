@@ -1,4 +1,7 @@
 package terlatro;
+/*
+@author Marcus Podnar
+*/
 import java.io.IOException;
 public class Clear {
 
