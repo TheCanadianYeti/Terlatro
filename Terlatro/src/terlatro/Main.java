@@ -30,7 +30,7 @@ public class Main {
         
         
         //Refer to the FullscreenLauncher.java file for details. 
-        i didnt make it, found it online. - Marcus Podnar
+        i didnt make it, found it online and got permission from the prof to use it. - Marcus Podnar
         */
         if (FullscreenLauncher.relaunchIfNeeded(args, Main.class)) {
             return;
