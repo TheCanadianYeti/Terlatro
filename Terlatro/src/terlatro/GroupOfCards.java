@@ -252,7 +252,7 @@ public class GroupOfCards<T extends Card> {
         //The Duo
         if (Jokers.getCards().stream()
             .anyMatch(JokerCard -> JokerCard.getJokerType() == JokerType.THE_DUO)){
-            for(int n = 1;n >= playedHand.size(); n++){
+            for(int n = 0; n < playedHand.size() - 1; n++){
                 if(playedHand.get(n).getRank() == playedHand.get(n+1).getRank()){
                     G1.setMult(G1.getMult() * 2);
                 }
