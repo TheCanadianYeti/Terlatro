@@ -6,6 +6,8 @@ package terlatro;
 import java.util.Comparator;
 import java.util.Scanner;
 import java.util.concurrent.TimeUnit;
+
+import terlatro.Blind.BlindType;
 /**
  *
  * @author Marcus Podnar
@@ -173,6 +175,8 @@ public class Main {
         while(G1.getScore() < blind.getTargetScore() && hands > 0 && !Hand.getCards().isEmpty()){
             System.out.println("Score: " + G1.getScore());
             System.out.println(blind.getName() + " " + blind.getTargetScore());
+            if(blind.getType() == BlindType.BOSS)
+                System.out.println(blind.getDescription());
             System.out.println("");
             
             System.out.println("Jokers: ");
