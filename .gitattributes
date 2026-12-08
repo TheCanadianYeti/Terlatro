@@ -1,2 +1,4 @@
 *.MF -linguist-detectable
 **/*.MF -linguist-detectable
+Terlatro/manifest.mf -linguist-detectable
+
