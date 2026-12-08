@@ -1,1 +1,2 @@
-*.mf -linguist-detectable
+*.MF -linguist-detectable
+**/*.MF -linguist-detectable
