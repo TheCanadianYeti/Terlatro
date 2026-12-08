@@ -53,7 +53,7 @@ public class Main {
         gameScreen(bigBlind);
         shop();
         gameScreen(BossBlind);
-        shop();
+        //shop();
 
         //you win      
         System.out.println("" +                                                                                       
