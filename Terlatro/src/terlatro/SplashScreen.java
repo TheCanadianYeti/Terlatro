@@ -47,7 +47,7 @@ public class SplashScreen {
             "  /  /                / \\         \\  /          | |  __/| |  | | (_| | |_| |   | (_) |    \\  /    (__/\\__)            ",
             " /__/                 ---          v            |_|\\___ |_|  |_|\\__,_|\\__|_|   \\_____/     \\/       /__\\             ",
             " ",
-            "by Marcus, Jacob and Griffin"
+            "                                                     by Marcus, Jacob and Griffin"
         };
 
         Clear.screen();
