@@ -48,7 +48,7 @@ public class Main {
         Blind bigBlind = Blind.createBigBlind(1);
         Blind BossBlind = Blind.createBossBlind(1);
 
-        //gameScreen(smallBlind);
+        gameScreen(smallBlind);
         shop();
         gameScreen(bigBlind);
         shop();
