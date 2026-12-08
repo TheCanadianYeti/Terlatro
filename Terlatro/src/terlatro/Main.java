@@ -48,7 +48,7 @@ public class Main {
         Blind bigBlind = Blind.createBigBlind(1);
         Blind BossBlind = Blind.createBossBlind(1);
 
-        gameScreen(smallBlind);
+        //gameScreen(smallBlind);
         shop();
         gameScreen(bigBlind);
         shop();
@@ -99,7 +99,9 @@ public class Main {
                     System.out.print(j.getName()+ "; " + j.getDescription());
                 }
             }
-
+            System.err.println("\n");
+            
+            System.err.println("Shop:");
             if(o1)
                 System.out.println(O1.toString());
             else
