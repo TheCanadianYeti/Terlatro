@@ -29,7 +29,8 @@ public class BossBlind extends Blind {
         THE_FLINT("The Flint", "Base Chips and Mult are halved", 2.0, 1),
         THE_OX("The Ox", "Playing your most played hand sets money to $0", 2.0, 1),
         THE_WINDOW("The Window", "All Diamond cards are debuffed", 2.0, 1),
-        VIOLET_VESSEL("Violet Vessel", "Very large blind (6x base chips)", 6.0, 8);
+        VIOLET_VESSEL("Violet Vessel", "Very large blind (6x base chips)", 6.0, 1); 
+        // violet vessel should be min ante of 8, but it will never appear currently
 
         private final String displayName;
         private final String effectDescription;
